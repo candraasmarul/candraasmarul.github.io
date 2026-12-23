@@ -155,7 +155,7 @@ html:not(.edar) .takarir{flex:1;grid-template-rows:1fr auto}
 .kontak .tempat{position:absolute;left:45%;top:15svh;width:max(333vw,1500px);transform:translateX(-50%);z-index:-1;background:var(--perak)!important}
 .muka{position:relative;z-index:1;padding-right:calc(var(--orang) + 3vw);container-type:inline-size}
 .muka h2{max-width:7.6em;font-size:clamp(2.9rem,min(8.6vw,15.4svh),8.4rem);line-height:.94;letter-spacing:-.035em}
-.muka>p{margin-top:1.1em;font-size:1.2rem}
+.muka>p{margin-top:1.1em;font-size:1.2rem;text-wrap:balance}
 .hubungi{display:grid;grid-template-columns:repeat(2,max-content);gap:1rem clamp(24px,3.4vw,56px);margin-top:clamp(32px,5svh,56px)}
 .hubungi li{position:relative}
 .hubungi li>span{display:block;font-size:.9375rem;color:#4b515e}

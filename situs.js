@@ -126,9 +126,9 @@ function lukis(kini) {
       sinari(h, s.lahir < 1 ? cahaya(-1, -.2, Math.PI * (1 - s.lahir)) : surya(x, y, L * .88, 2.6));
     });
   }
-  // Menu mengalah saat kata PORTOFOLIO lewat, dan saat teks di bagian Tentang digulir ke bawahnya
+  // Menu mengalah saat kata PORTOFOLIO lewat, dan saat teks di bagian Tentang atau Kontak digulir ke bawahnya
   if (Math.abs(scrollY - s.gulir) > 2) [s.turun, s.gulir] = [scrollY > s.gulir, scrollY];
-  const c = satu('.cerita h2').getBoundingClientRect(), bawah = c.top < 60 && satu('.alat').getBoundingClientRect().bottom > 0 && c.right > satu('.kepala nav').getBoundingClientRect().left;
+  const bawah = [['.cerita h2', '.alat'], ['.muka h2', '.simpan']].some(([a, z]) => { const c = satu(a).getBoundingClientRect(); return c.top < 60 && satu(z).getBoundingClientRect().bottom > 0 && c.right > satu('.kepala nav').getBoundingClientRect().left; });
   satu('.kepala').classList.toggle('sembunyi', !i && k.top < 60 && bagian[0].getBoundingClientRect().bottom > 30 || bawah && s.turun);
   const jalan = scrollY / Math.max(akar.scrollHeight - T, 1);
   if (muka.complete) sinari(penanda, cahaya(-1, 0, Math.PI * .8 * (1 - jepit(jalan, 0, 1))));
