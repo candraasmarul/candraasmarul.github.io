@@ -2,24 +2,34 @@
 
 ## Gagasan
 
-Satu gulungan film. Bingkai pertamanya adalah foto Candra, bingkai berikutnya adalah karyanya, dan bingkai terakhir masih kosong untuk proyek selanjutnya.
+"Candra" berarti bulan di KBBI, dan "mencandrakan" berarti menggambarkan. Jadi seluruh halaman ini satu malam dengan satu bulan yang disusun dari titik data. Bulannya berpindah dari bagian ke bagian mengikuti gulir, dan tidak pernah diganti dengan bulan lain.
 
-1. **Pembuka.** Foto terbentuk dari kotak-kotak, dan huruf PORTOFOLIO beterbangan satu per satu ke langit di belakang gunung. Kotaknya tidak acak: yang isinya paling beragam dibelah lebih dulu, ukuran yang sama dengan yang dipakai pohon regresi untuk memilih belahan. Selesai dalam tiga detik, dan langsung selesai kalau pengunjung menggulir atau menekan apa pun.
-2. **Kamera mundur.** Saat halaman digulir, foto itu mengecil dan ternyata satu bingkai di pita film. Di HP pitanya tegak, mengikuti arah gulir.
-3. **Pita film.** Setiap karya terlihat gambarnya sebelum ditekan. Bingkai di tengah berwarna penuh, yang lain redup. Pita proyek data biru dan pita website hijau, disambung dengan selotip.
-4. **Satu karya.** Bingkai yang ditekan membesar menjadi satu halaman, dan saat ditutup kembali ke tempatnya di pita.
+1. **Pembuka.** Satu titik membesar menjadi bulan, lalu bulan itu menjadi empat huruf O di kata PORTOFOLIO. Huruf lainnya beterbangan masuk, dan debu berkumpul menjadi potret Candra di depan bulan besar. Lamanya 3,5 detik, dan langsung selesai kalau pengunjung menggulir atau menekan apa pun.
+2. **Matahari.** Kursor adalah sumber cahayanya, jadi fase semua bulan berubah saat kursor bergerak. Di dekat potret, titiknya menyibak dan foto aslinya terlihat. Di HP, potretnya disentuh.
+3. **Orbit.** Enam karya mengorbit bulan dan berputar mengikuti gulir. Gambarnya terlihat sebelum ditekan. Orbitnya juga bisa diputar dengan ditarik, dengan daftar nama di kiri, atau dengan tombol panah.
+4. **Satu karya.** Kartunya membesar menjadi satu halaman, dan tiga kursor bernama alat yang dipakai di proyek itu membangun isinya. Halaman karya adalah permukaan bulan: latar perak, teks hitam.
+5. **Tentang.** Candra menatap bulannya. Fasenya mengikuti semester: 7 dari 8, jadi belum purnama.
+6. **Kontak.** Bulannya mendekat sampai permukaannya memenuhi layar.
 
-Tiap bingkai proyek data memuat pertanyaan yang dijawab modelnya (Hoaks? Pergi? Macet? Telat?), di belakang gunung yang bentuknya dibuat dari data proyek itu. Titik terang adalah yang harus ditemukan model, dan di halaman karyanya garisnya bisa digeser untuk melihat akibatnya. Susunannya sengaja sama dengan foto pembuka: tulisan besar di belakang gunung.
+Titik merah selalu berarti hal yang harus ditemukan model: hoaks, pelanggan yang berhenti, pinjaman yang gagal bayar, kiriman yang telat. Grafik di tiap proyek mula-mula tercampur, lalu setiap titik jatuh ke tempatnya di sumbu. Garisnya bisa digeser untuk melihat akibatnya.
 
-Karena fotonya berlatar gunung berapi yang puncaknya rata, hurufnya memakai Geologica dengan sumbu ketajaman penuh.
+## Kalau perangkatnya terbatas
 
-Kalau pengunjung meminta gerakan dikurangi, atau JavaScript mati, semuanya tetap terbaca: fotonya langsung jadi dan pitanya digulir biasa.
+- Pengunjung meminta gerakan dikurangi: tanpa pembuka dan orbit, karyanya tampil sebagai kisi biasa.
+- WebGL tidak ada: foto aslinya yang tampil, di depan bulan polos.
+- JavaScript mati: semua teks, gambar, dan tautan tetap terbaca di satu halaman.
+- Satu berkas skrip gagal dimuat karena jaringan putus: isinya tetap terbaca, hanya grafiknya yang tidak ada.
+- Layar yang pendek, misalnya HP mendatar: kisi biasa.
 
-## Gambar sumber
+## Video acuan
 
-- Pita film: demo [Filmstrip Gallery](https://21st.dev/@n1m4mz/components/filmstrip-gallery). Yang diambil adalah pita penuh lubang, bingkai tengah yang menyala, dan tombol geser di kanan bawah.
-- Pembuka: demo [Classical Statue Portfolio Preloader](https://21st.dev/@kedhareswer/components/old-masters-preloader) untuk satu kata besar di belakang sosok, dan [Typography Portfolio Preloader](https://21st.dev/@kedhareswer/components/type-remix-preloader) untuk huruf yang datang satu per satu lalu mundur menjadi kumpulan karya.
-- Tulisan di langit foto: Postevand, lewat https://godly.website.
+Tiga video Instagram yang dipilih Candra. Yang diambil hanya gagasannya.
+
+| Video | Yang diambil |
+| --- | --- |
+| [Del6TPvAR-h](https://www.instagram.com/reel/Del6TPvAR-h/) | Potret dari titik di belakang satu kata raksasa, huruf yang beterbangan masuk, debu yang bubar saat digulir, dan kalimat yang menyala kata demi kata |
+| [DexTHhNTeh0](https://www.instagram.com/reel/DexTHhNTeh0/) | Karya yang berputar dalam cincin 3D dengan daftar nama di sampingnya, kartu yang membesar menjadi halaman, dan kalimat penutup raksasa |
+| [DfMhyC7Ma31](https://www.instagram.com/reel/DfMhyC7Ma31/) | Halaman yang dibangun oleh kursor dengan kotak seleksi |
 
 ## Komponen dari 21st.dev
 
@@ -27,18 +37,30 @@ Semuanya ditulis ulang dengan CSS dan JS biasa supaya halaman ini tidak butuh Re
 
 | Komponen | Pembuat | Lisensi | Dipakai untuk |
 | --- | --- | --- | --- |
-| [Filmstrip Gallery](https://21st.dev/@n1m4mz/components/filmstrip-gallery) | NIMA MZ | MIT | Pita film |
-| [Mosaic Pullback Grid](https://21st.dev/@systra-tools/components/mosaic-pullback-grid) | Systra Tools | MIT | Foto pembuka yang mundur menjadi satu bingkai |
-| [Classical Statue Portfolio Preloader](https://21st.dev/@kedhareswer/components/old-masters-preloader) dan [Typography Portfolio Preloader](https://21st.dev/@kedhareswer/components/type-remix-preloader) | Kedhareswer Naidu | MIT | Pembuka |
-| [Pixel Image](https://21st.dev/@dillionverma/components/pixel-image) | Dillion Verma | Tidak dicantumkan, jadi hanya idenya | Foto dari kotak-kotak |
-| [Mountain Footer with Dithered Ridges](https://21st.dev/@kedhareswer/components/ridgeline-dither-footer) | Kedhareswer Naidu | MIT | Gunung data dan kartu nama |
+| [Lightwell Case Orbit](https://21st.dev/@kedhareswer/components/lightwell-case-orbit) | Kedhareswer Naidu | MIT | Kartu karya yang mengorbit |
+| [Index List Image Gallery](https://21st.dev/@kedhareswer/components/index-list-carousel) | Kedhareswer Naidu | MIT | Daftar nama yang memutar orbit |
+| [Multiplayer Cursors](https://21st.dev/@21st/components/multi-cursor) | 21st | MIT | Tiga kursor bernama di halaman karya |
+| [3D Flashlight Portfolio](https://21st.dev/@pedro21062014/components/3d-flashlight-portfolio) | Pedro | MIT | Kursor sebagai sumber cahaya |
+| [Vapor Halftone Portrait](https://21st.dev/@serafimcloud/components/vapor-halftone-portrait) | Serafim | MIT | Potret dari titik |
 | [Copy email](https://21st.dev/@xevrion/components/xevrion-copy-email) | xevrion | MIT | Tombol "Salin" yang membalik huruf alamat |
 | [Number Flow](https://21st.dev/@barvian/components/number-flow) | Maxwell Barvian | MIT | Angka hasil yang bergulir |
 
+## Bulan dan titik
+
+Permukaan bulannya dihitung dari letak laut dan kawah yang sebenarnya (`alat/bulan.py`), tanpa gambar dari luar. Cahayanya memakai hukum Lommel-Seeliger, sebab itu bulan purnamanya terang merata sampai ke tepi seperti bulan asli. Titiknya disebar mengikuti terang gambar (`alat/tebar.py`): makin terang, makin rapat.
+
 ## Warna
 
-Semua diambil dari foto: kabut `#d9dfe2`, lampu `#ffe7ab`, empat biru gunung `#4d7096`, `#3f618b`, `#2b4a76`, `#1b335e`, tinta `#0f2144`, hutan `#13302c`, putih `#f6f9f9`.
+| Nama | Nilai | Dipakai untuk |
+| --- | --- | --- |
+| Malam | `#000000` | Latar, dan titik biasa di halaman karya |
+| Perak | `#e6e8ec` | Teks di malam, latar halaman karya |
+| Abu | `#8f97a7` | Teks pendamping |
+| Bayang | `#1b2130` | Sisi bulan yang gelap |
+| Merah | `#c9300f` | Hanya untuk yang harus ditemukan model dan kursor yang bekerja |
+
+Hitam dan merah tetap bisa dibedakan oleh pengunjung yang buta warna, dan setiap grafik punya keterangan serta kalimat hasilnya.
 
 ## Huruf
 
-Geologica, lisensi OFL 1.1, ditanam di `huruf/geologica.css`. Hanya huruf Latin, sumbu tebal dan ketajaman.
+[Gantari](https://github.com/Lafontype/Gantari), lisensi OFL 1.1, ditanam di `huruf/`. Hurufnya buatan perancang Indonesia, dan huruf O-nya hampir bulat penuh sehingga bisa diganti dengan bulan.
