@@ -37,7 +37,7 @@ Bulan di bagian Tentang mengikuti semester. Di `index.html`, di bagian `id="tent
 
 | Data | Tempatnya |
 | --- | --- |
-| Email, WhatsApp, LinkedIn, GitHub, Instagram | `#kontak` di `index.html`, lalu `candra.vcf`. Tautan profil juga ada di baris `ld+json` di kepala `index.html` |
+| Email, LinkedIn, GitHub, Instagram | `#kontak` di `index.html`, lalu `candra.vcf`. Tautan profil juga ada di baris `ld+json` di kepala `index.html` |
 | Status dan pendidikan (misalnya setelah lulus) | `index.html`: cari "Mahasiswa Teknik Informatika" dan "tingkat akhir". Lalu baris `TITLE` di `candra.vcf` dan gambar `foto/bagikan.jpg` |
 | Warna | Baris `:root` di `gaya.css` |
 | Foto | Siapkan foto persegi 1440 x 1440 dan topengnya (putih = orang), lalu jalankan `alat/siapkan_foto.py` dan `alat/siapkan_titik.py`. Cara pakainya tertulis di awal tiap berkas |
