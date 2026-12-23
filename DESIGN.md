@@ -9,7 +9,7 @@
 3. **Orbit.** Enam karya mengorbit bulan dan berputar mengikuti gulir. Gambarnya terlihat sebelum ditekan. Orbitnya juga bisa diputar dengan ditarik, dengan daftar nama di kiri, atau dengan tombol panah.
 4. **Satu karya.** Kartunya membesar menjadi satu halaman, dan tiga kursor bernama alat yang dipakai di proyek itu membangun isinya. Halaman karya adalah permukaan bulan: latar perak, teks hitam.
 5. **Tentang.** Candra menatap bulannya. Fasenya mengikuti semester: 7 dari 8, jadi belum purnama.
-6. **Kontak.** Bulannya mendekat sampai permukaannya memenuhi layar.
+6. **Kontak.** Bulannya mendekat sampai permukaannya memenuhi layar. Candra yang tadi menatapnya sekarang berdiri di atasnya.
 
 Titik merah selalu berarti hal yang harus ditemukan model: hoaks, pelanggan yang berhenti, pinjaman yang gagal bayar, kiriman yang telat. Grafik di tiap proyek mula-mula tercampur, lalu setiap titik jatuh ke tempatnya di sumbu. Garisnya bisa digeser untuk melihat akibatnya.
 

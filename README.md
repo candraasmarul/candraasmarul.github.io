@@ -40,7 +40,7 @@ Bulan di bagian Tentang mengikuti semester. Di `index.html`, di bagian `id="tent
 | Email, LinkedIn, GitHub, Instagram | `#kontak` di `index.html`, lalu `candra.vcf`. Tautan profil juga ada di baris `ld+json` di kepala `index.html` |
 | Status dan pendidikan (misalnya setelah lulus) | `index.html`: cari "Mahasiswa Teknik Informatika" dan "tingkat akhir". Lalu baris `TITLE` di `candra.vcf` dan gambar `foto/bagikan.jpg` |
 | Warna | Baris `:root` di `gaya.css` |
-| Foto | Siapkan foto persegi 1440 x 1440 dan topengnya (putih = orang), lalu jalankan `alat/siapkan_foto.py` dan `alat/siapkan_titik.py`. Cara pakainya tertulis di awal tiap berkas |
+| Foto | Siapkan foto dan topengnya (putih = orang), lalu jalankan `alat/siapkan_foto.py`. Foto pembuka harus persegi 1440 x 1440 dan dilanjutkan dengan `alat/siapkan_titik.py`. Cara pakainya tertulis di awal tiap berkas |
 
 Skrip di `alat/` memakai Python dengan numpy, pandas, scipy, dan Pillow.
 
@@ -56,7 +56,7 @@ Alamat sekarang: https://candraasmarul.github.io/
 - `langit.js` menggambar bulan dan potret dari titik (WebGL). `situs.js` mengatur sisanya: pembuka, orbit, halaman karya, dan grafik.
 - `titik-data.js` berisi letak 24.000 titik. Berkas ini dibuat oleh `alat/siapkan_titik.py`.
 - `data.js` berisi titik grafik dan hasil hitungan tiap ambang. Berkas ini dibuat oleh `alat/siapkan_data.py` dari data keempat proyek, jadi jangan diubah dengan tangan. Skrip itu berhenti sendiri kalau angkanya tidak cocok dengan hasil di proyek.
-- `foto/depan.webp` dan `foto/samping.webp` adalah foto Candra yang dipotong dari latarnya. Foto samping dibuat hitam putih. Wajah dan badannya tidak diubah.
+- `foto/depan.webp`, `foto/samping.webp`, dan `foto/kontak.webp` adalah foto Candra yang dipotong dari latarnya. Foto samping dan foto kontak dibuat hitam putih. Wajah dan badannya tidak diubah.
 - `foto/bagikan.jpg` adalah gambar yang muncul saat tautan website dikirim lewat WhatsApp atau LinkedIn.
 - `karya/` berisi gambar kartu. Gambar kedua website diambil 22 Desember 2026. Ambil ulang kalau tampilan websitenya berubah.
 - `dashboard/` adalah salinan dashboard dari proyek `penjualan-ecommerce`, ditambah tautan kembali ke halaman ini.

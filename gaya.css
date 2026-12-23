@@ -151,30 +151,32 @@ html:not(.edar) .takarir{flex:1;grid-template-rows:1fr auto}
 .alat dd{margin-bottom:1em}
 
 /* Kontak: permukaan bulan naik dari bawah layar */
-.kontak{position:relative;z-index:3;box-shadow:0 2px var(--perak);color:#000;color-scheme:light;overflow:clip;min-height:100svh;padding:calc(15svh + clamp(48px,5.6vw,104px)) var(--tepi) clamp(32px,5svh,64px)}
-.kontak .tempat{position:absolute;left:50%;top:15svh;width:max(250vw,1500px);transform:translateX(-50%);z-index:-1;background:var(--perak)!important}
-.muka{text-align:center;max-width:78rem;margin-inline:auto}
-.muka h2{max-width:7.6em;margin-inline:auto;font-size:clamp(2.9rem,min(8.6vw,15.4svh),8.4rem);line-height:.94;letter-spacing:-.035em}
+.kontak{--orang:min(38svh,33vw,26rem);--sisi:max(var(--tepi),50vw - 56rem);position:relative;z-index:3;box-shadow:0 2px var(--perak);color:#000;color-scheme:light;overflow:clip;min-height:100svh;padding:calc(15svh + clamp(48px,5.6vw,104px)) var(--sisi) clamp(32px,5svh,64px)}
+.kontak .tempat{position:absolute;left:45%;top:15svh;width:max(333vw,1500px);transform:translateX(-50%);z-index:-1;background:var(--perak)!important}
+.muka{position:relative;z-index:1;padding-right:calc(var(--orang) + 3vw);container-type:inline-size}
+.muka h2{max-width:7.6em;font-size:clamp(2.9rem,min(8.6vw,15.4svh),8.4rem);line-height:.94;letter-spacing:-.035em}
 .muka>p{margin-top:1.1em;font-size:1.2rem}
-.hubungi{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem clamp(24px,3.4vw,56px);margin-top:clamp(32px,5svh,56px)}
-.hubungi li{text-align:left;position:relative}
+.hubungi{display:grid;grid-template-columns:repeat(2,max-content);gap:1rem clamp(24px,3.4vw,56px);margin-top:clamp(32px,5svh,56px)}
+.hubungi li{position:relative}
 .hubungi li>span{display:block;font-size:.9375rem;color:#4b515e}
 .hubungi a{font-weight:600;font-size:1.125rem;display:inline-block;padding-block:.43em;overflow-wrap:anywhere}
 .salin{position:relative;margin-left:.7em;padding:.35em .85em;border:1px solid;border-radius:99px;background:none;font-weight:600;font-size:.875rem;line-height:1.3;cursor:pointer}
 .salin::after{content:"";position:absolute;inset:-8px -4px}   /* bidang sentuh 44 piksel */
 .salin:hover{background:#000;color:var(--perak);border-color:#000}
 .huruf{display:inline-block}
-.simpan{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3vw,44px);margin-top:clamp(28px,5svh,52px)}
+.simpan{display:flex;align-items:center;gap:clamp(20px,3vw,44px);margin-top:clamp(28px,5svh,52px)}
 :is(.kontak,.layar,.karya) .tombol{background:#000;color:var(--perak)}
 :is(.kontak,.layar,.karya) .tombol:hover{background:#2b3344}
-.kode{display:flex;align-items:center;gap:1em;font-size:.9375rem;line-height:1.35;text-align:left;max-width:15rem}
+.kode{display:flex;align-items:center;gap:1em;font-size:.9375rem;line-height:1.35;max-width:15rem}
 .kode img{width:88px;height:88px;flex:none}
+.bungkuk{position:absolute;right:calc(var(--sisi) + 1.5vw);bottom:0;width:var(--orang);height:auto}
+@container (min-width:51rem){.hubungi{grid-template-columns:repeat(4,max-content)}}
 @media (max-width:760px){
+  .kontak{--orang:min(60vw - 56px,30svh)}
   .kode{display:none}
-  .muka{text-align:left}
-  .muka h2{margin-inline:0}
-  .hubungi{display:grid;justify-content:start;gap:.6rem}
-  .simpan{justify-content:flex-start}
+  .muka{padding-right:0}
+  .hubungi{grid-template-columns:auto;gap:.6rem}
+  .bungkuk{right:1vw}
 }
 
 /* Halaman satu karya: permukaan bulan, teksnya gelap */
