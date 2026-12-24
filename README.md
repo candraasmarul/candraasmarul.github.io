@@ -56,7 +56,7 @@ Alamat sekarang: https://candraasmarul.github.io/
 - `langit.js` menggambar bulan dan potret dari titik (WebGL). `situs.js` mengatur sisanya: pembuka, orbit, halaman karya, dan grafik.
 - `titik-data.js` berisi letak 24.000 titik. Berkas ini dibuat oleh `alat/siapkan_titik.py`.
 - `data.js` berisi titik grafik dan hasil hitungan tiap ambang. Berkas ini dibuat oleh `alat/siapkan_data.py` dari data keempat proyek, jadi jangan diubah dengan tangan. Skrip itu berhenti sendiri kalau angkanya tidak cocok dengan hasil di proyek.
-- `foto/depan.webp`, `foto/samping.webp`, dan `foto/kontak.webp` adalah foto Candra yang dipotong dari latarnya. Foto samping dan foto kontak dibuat hitam putih. Wajah dan badannya tidak diubah.
+- `foto/depan.webp`, `foto/samping.webp`, `foto/kawah.webp`, dan `foto/kontak.webp` adalah foto Candra yang dipotong dari latarnya. Selain foto pembuka, semuanya dibuat hitam putih. `foto/kabut.webp` adalah kabut di belakangnya pada foto Kawah Ratu. Wajah dan badannya tidak diubah.
 - `foto/bagikan.jpg` adalah gambar yang muncul saat tautan website dikirim lewat WhatsApp atau LinkedIn.
 - `karya/` berisi gambar kartu. Gambar kedua website diambil 22 Desember 2026. Ambil ulang kalau tampilan websitenya berubah.
 - `dashboard/` adalah salinan dashboard dari proyek `penjualan-ecommerce`, ditambah tautan kembali ke halaman ini.

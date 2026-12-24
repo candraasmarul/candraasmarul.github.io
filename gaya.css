@@ -134,7 +134,7 @@ html:not(.edar) .takarir{flex:1;grid-template-rows:1fr auto}
 .menatap{display:contents}
 .menatap img{grid-area:1/1;position:sticky;top:calc(100svh - min(86svh,62vw));height:min(86svh,62vw);width:auto;max-width:none;justify-self:end;align-self:start;-webkit-mask:linear-gradient(#000 72%,transparent 99%);mask:linear-gradient(#000 72%,transparent 99%)}
 .menatap .tempat{grid-area:1/3;position:sticky;top:15svh;width:min(100%,17rem);align-self:start;justify-self:center}
-.cerita{grid-area:1/2;padding:30svh 0 46svh;transition:none}
+.cerita{grid-area:1/2;padding:30svh 0 26svh;transition:none}
 .cerita>p{margin-top:1.1em}
 .cerita .utama{margin-top:.7em;font-size:clamp(1.55rem,1.1rem + 1.45vw,2.35rem);line-height:1.24;letter-spacing:-.015em;font-weight:600}
 .utama span{transition:color .25s}
@@ -149,6 +149,13 @@ html:not(.edar) .takarir{flex:1;grid-template-rows:1fr auto}
 .alat{margin-top:2.4rem}
 .alat dt{font-weight:600}
 .alat dd{margin-bottom:1em}
+
+/* Kawah Ratu: bulannya menjadi lingkaran kabut. Ukuran di .orang adalah letak potongannya terhadap lingkaran 712 piksel. */
+.kawah{--d:min(64svh,40vw,560px);position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(40px,8vw,140px);min-height:116svh;padding:12svh calc(var(--tepi) + .12*var(--d)) 32svh var(--tepi)}
+.rentang{grid-area:1/2;position:relative;width:var(--d);aspect-ratio:1}
+.rentang .tempat,.kabut{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.orang{position:absolute;left:-5.76%;top:47.6%;width:113.06%;max-width:none;height:auto;-webkit-mask:linear-gradient(#000 58%,transparent 84%);mask:linear-gradient(#000 58%,transparent 84%)}
+.kawah p{grid-area:1/1;max-width:13em;justify-self:end;font-size:clamp(1.55rem,1.1rem + 1.45vw,2.35rem);line-height:1.24;letter-spacing:-.015em;font-weight:600;text-wrap:balance}
 
 /* Kontak: permukaan bulan naik dari bawah layar */
 .kontak{--orang:min(38svh,33vw,26rem);--sisi:max(var(--tepi),50vw - 56rem);position:relative;z-index:3;box-shadow:0 2px var(--perak);color:#000;color-scheme:light;overflow:clip;min-height:100svh;padding:calc(15svh + clamp(48px,5.6vw,104px)) var(--sisi) clamp(32px,5svh,64px)}
@@ -260,7 +267,9 @@ html:has(.penuh){overflow:hidden}
   .menatap{display:block;position:relative;height:88svh}
   .menatap img{position:absolute;top:auto;bottom:0;left:2%;height:min(66svh,150vw)}
   .menatap .tempat{position:absolute;top:13svh;right:6%;width:32vw}
-  .cerita{padding:9svh 0 34svh}
+  .cerita{padding:9svh 0 24svh}
+  .kawah{--d:min(74vw,50svh);display:flex;flex-direction:column;justify-content:center;gap:calc(.36*var(--d));min-height:140svh;padding:12svh var(--tepi) 56svh}
+  .kawah p{align-self:start}
   .kamus{gap:.1em 1em}
   .kamus dt{font-size:min(1.5rem,5.5vw)}
   .kamus dd{font-size:min(1.25rem,4.9vw)}

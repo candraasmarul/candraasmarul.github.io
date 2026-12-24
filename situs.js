@@ -52,7 +52,7 @@ function sinari(kanvas, [lx, ly, lz]) {
 
 /* ---------- Langit: bulan dan potret dari titik ---------- */
 
-const bagian = ['.awal', '.pilih', '.tentang', '.kontak'].map(s => satu(s)), tempat = bagian.map(b => satu('.tempat', b));
+const bagian = ['.awal', '.pilih', '.tentang', '.kawah', '.kontak'].map(s => satu(s)), tempat = bagian.map(b => satu('.tempat', b));
 const panggung = satu('.panggung'), foto = satu('.foto'), potret = satu('.foto img'), cakram = satu('.cakram');
 const langit = siapkanLangit(satu('#langit'), TITIK);
 const huruf = semua('.o').map(o => o.appendChild(Object.assign(document.createElement('canvas'), {width: 176, height: 176})));
@@ -74,15 +74,15 @@ function lukis(kini) {
   lalu = kini;
 
   // Bulan berpindah dari satu bagian ke bagian berikutnya selama bagian itu masuk layar
-  const masuk = bagian.map(b => jepit(1 - b.getBoundingClientRect().top / T, 0, 1)), i = masuk[3] > 0 ? 2 : masuk[2] > 0 ? 1 : 0, t = masuk[i + 1], e = landai(t);
+  const masuk = bagian.map(b => jepit(1 - b.getBoundingClientRect().top / T, 0, 1)), i = masuk[4] > 0 ? 3 : masuk[3] > 0 ? 2 : masuk[2] > 0 ? 1 : 0, t = masuk[i + 1], e = landai(t);
   const a = kotakBulan(tempat[i]), b = kotakBulan(tempat[i + 1]);
   let bulan, tampak = 1;
   if (tenang) {
     bulan = t < .5 ? a : b;
     tampak = Math.abs(2 * t - 1);
   } else {
-    const r = a[2] * (b[2] / a[2]) ** (i === 2 ? e ** 1.6 : e);
-    bulan = [campur(a[0], b[0], e), i === 2 ? campur(a[1] - a[2], b[1] - b[2], e) + r : campur(a[1], b[1], e), r];   // menuju kontak, tepi atasnya yang dijaga supaya bulannya tampak mendekat
+    const r = a[2] * (b[2] / a[2]) ** (i === 3 ? e ** 1.6 : e);
+    bulan = [campur(a[0], b[0], e), i === 3 ? campur(a[1] - a[2], b[1] - b[2], e) + r : campur(a[1], b[1], e), r];   // menuju kontak, tepi atasnya yang dijaga supaya bulannya tampak mendekat
   }
 
   // Matahari: kursor, atau titik di kanan yang bergeser ke kiri selama halaman digulir
@@ -108,6 +108,7 @@ function lukis(kini) {
     () => cahaya(-1, -.3, campur(1.45, .1, jepit(s.pos, 0, 5) / 5)),
     () => cahaya(-1, -.25, FASE),
     () => [0, 0, 1],
+    () => [0, 0, 1],
   ];
   const ujung = sinar[i + 1](), arahSinar = sinar[i]().map((v, j) => campur(v, ujung[j], e)), panjang = Math.hypot(...arahSinar) || 1;
   const suria = arahSinar.map(v => v / panjang);
@@ -128,8 +129,9 @@ function lukis(kini) {
   }
   // Menu mengalah saat kata PORTOFOLIO lewat, dan saat teks di bagian Tentang atau Kontak digulir ke bawahnya
   if (Math.abs(scrollY - s.gulir) > 2) [s.turun, s.gulir] = [scrollY > s.gulir, scrollY];
-  const bawah = [['.cerita h2', '.alat'], ['.muka h2', '.simpan']].some(([a, z]) => { const c = satu(a).getBoundingClientRect(); return c.top < 60 && satu(z).getBoundingClientRect().bottom > 0 && c.right > satu('.kepala nav').getBoundingClientRect().left; });
-  satu('.kepala').classList.toggle('sembunyi', !i && k.top < 60 && bagian[0].getBoundingClientRect().bottom > 30 || bawah && s.turun);
+  const bawah = [['.cerita h2', '.alat'], ['.kawah p', '.kawah p'], ['.muka h2', '.simpan']].some(([a, z]) => { const c = satu(a).getBoundingClientRect(); return c.top < 60 && satu(z).getBoundingClientRect().bottom > 0 && c.right > satu('.kepala nav').getBoundingClientRect().left; });
+  const c = satu('.rentang').getBoundingClientRect(), kabut = c.top < 50 && c.bottom > 0;   // menu tidak terbaca di atas kabut yang abu-abu
+  satu('.kepala').classList.toggle('sembunyi', kabut || !i && k.top < 60 && bagian[0].getBoundingClientRect().bottom > 30 || bawah && s.turun);
   const jalan = scrollY / Math.max(akar.scrollHeight - T, 1);
   if (muka.complete) sinari(penanda, cahaya(-1, 0, Math.PI * .8 * (1 - jepit(jalan, 0, 1))));
 
@@ -139,14 +141,17 @@ function lukis(kini) {
     [...kata.children].forEach((w, n, w_) => w.classList.toggle('redup', nyala < (n + 1) / w_.length));
   }
 
+  // Di Kawah Ratu bulannya berubah menjadi foto kabut, lalu kembali menjadi titik sebelum mendekat ke Kontak
+  if (langit) satu('.kabut').style.opacity = i < 2 ? 0 : i === 2 ? tahap(t, .8, 1) : 1 - tahap(t, 0, .16);
+
   langit?.gambar({
     foto: [f.left, f.top, f.width / 1440],
     tempat: bulan,
     suria,
     kursor: [s.x, s.y, jari, s.lensa],
     gerak: [s.buka, tenang ? 0 : i ? 1 : tahap(t, .02, .92), scrollY / T * .5 + s.pos * .5, i > 1 ? 0 : i ? 1 - tahap(t, 0, .7) : 1],
-    besar: i === 2 ? .00284 * campur(1, 1.9, e) : .00284,
-    tampak: tampak * (i === 2 ? 1 - tahap(t, .8, 1) : 1),
+    besar: i === 3 ? .00284 * campur(1, 1.9, e) : .00284,
+    tampak: tampak * (i === 3 ? 1 - tahap(t, .8, 1) : 1),
   });
   if (gerakLagi || s.buka < 1 || s.lahir < 1) segarkan();
 }
