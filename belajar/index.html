@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Roadmap dan jadwal belajar</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gantari:wght@300..800&display=swap">
+<style>
+/* Warnanya ikut langit: terang di pagi hari, senja saat belajar malam. Tiap tahap punya satu warna. */
+:root{
+  color-scheme:light;
+  --latar:#e4ecf6; --muka:#fbfdff; --muka2:#d5e0ef; --garis:#bfcde0; --redup:#4d5b78; --teks:#1f2946; --aksen:#33457d; --diaksen:#fff;
+  --skripsi:#d9603f; --jual:#c08a00; --churn:#1391a0; --kredit:#3f74d1; --pangan:#3f9450; --tes:#8a5fd0; --dqlab:#cc4f8c;
+}
+:root[data-warna=gelap]{
+  color-scheme:dark;
+  --latar:#1c2440; --muka:#262f50; --muka2:#333e64; --garis:#414d78; --redup:#aeb8d3; --teks:#e9e8e4; --aksen:#f0d48a; --diaksen:#1c2440;
+  --skripsi:#f2907a; --jual:#ecc05a; --churn:#5fc6cf; --kredit:#83aaf2; --pangan:#86cc8d; --tes:#b99cf0; --dqlab:#ee91bb;
+}
+.w-skripsi{--w:var(--skripsi)}.w-jual{--w:var(--jual)}.w-churn{--w:var(--churn)}.w-kredit{--w:var(--kredit)}.w-pangan,.w-pasar{--w:var(--pangan)}.w-tes{--w:var(--tes)}.w-dqlab{--w:var(--dqlab)}.w-ulang{--w:var(--redup)}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--latar);color:var(--teks);font:400 1.0625rem/1.6 Gantari,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-weight:600;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+h1,h2{font-size:clamp(1.9rem,5vw,2.5rem);letter-spacing:-.025em;outline:0}
+p{text-wrap:pretty;max-width:62ch}
+ul,ol{list-style:none;padding:0}
+a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:.2em}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--aksen);outline-offset:3px;border-radius:4px}
+.redup{color:var(--redup)}
+time,.angka{font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.baca{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* kerangka: menu di bawah pada HP, di atas pada laptop */
+.halaman{max-width:72rem;margin:auto;padding:1rem 1rem 7rem}
+nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--muka);border-top:1px solid var(--garis);padding:.3rem .5rem calc(.3rem + env(safe-area-inset-bottom))}
+nav ul{display:grid;grid-template-columns:repeat(4,1fr);max-width:32rem;margin:auto}
+nav a{display:grid;justify-items:center;gap:.1rem;padding:.4rem .2rem;border-radius:10px;text-decoration:none;color:var(--redup);font-size:.875rem;line-height:1.3}
+nav svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover{color:var(--teks)}
+nav a[aria-current]{color:var(--teks);background:var(--muka2);font-weight:600}
+section{scroll-margin-top:60rem} /* bagian selalu dibuka dari paling atas */
+section>p{margin-top:.5rem}
+#pesan:not(:empty){background:var(--muka2);border-radius:10px;padding:.7rem 1rem;margin-bottom:1.25rem}
+#ringkas{font-size:1.1875rem}
+
+/* jendela malam: selalu gelap, supaya bulannya terlihat di kedua warna */
+.malam{background:#141a30;color:#e9e8e4;border-radius:20px;padding:1rem 1.1rem;display:grid;grid-template-columns:6.5rem 1fr;gap:1.1rem;align-items:center;margin-bottom:1.75rem}
+.malam canvas{width:100%;aspect-ratio:1;display:block}
+.malam .redup{color:#aeb8d3;font-size:.9375rem;line-height:1.45}
+#hitung{font-size:1.1875rem;font-weight:600;line-height:1.3;margin-bottom:.25rem}
+body:not([data-bagian=hari-ini]) .malam{display:none}
+
+/* hari ini: satu sesi terbuka, sisanya satu baris */
+#daftar{margin-top:1.4rem;display:grid;gap:.75rem}
+.sesi{position:relative;background:var(--muka);border-radius:16px}
+.sesi summary{display:grid;gap:.45rem;justify-items:start;padding:1rem 4.25rem 1rem 1.1rem;cursor:pointer;list-style:none;border-radius:16px}
+summary::-webkit-details-marker{display:none}
+.jam{background:color-mix(in srgb,var(--w) 24%,var(--muka));border-radius:7px;padding:.1rem .55rem;font-size:.9375rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sesi h3{font-size:1.1875rem}
+.sesi [open] h3{font-size:1.5rem}
+.sesi .nama{color:var(--redup);font-size:.9375rem;line-height:1.3}
+.sesi.beres h3{color:var(--redup);text-decoration:line-through;text-decoration-thickness:1px}
+.isi{display:grid;gap:1.1rem}
+.sesi .isi{padding:.25rem 1.1rem 1.1rem}
+.langkah{display:grid;gap:.7rem;max-width:60ch;counter-reset:n}
+.langkah li{display:grid;grid-template-columns:1.7rem 1fr;gap:.7rem}
+.langkah li::before{counter-increment:n;content:counter(n);width:1.7rem;height:1.7rem;border-radius:50%;background:color-mix(in srgb,var(--w) 24%,var(--muka));display:grid;place-items:center;font-size:.9375rem;font-weight:600}
+.uji{background:color-mix(in srgb,var(--w) 13%,var(--muka));border-radius:12px;padding:.9rem 1.1rem;max-width:44rem}
+.uji p:first-child{font-size:.9375rem}
+.uji p+p{font-size:1.125rem;line-height:1.45;font-weight:600;margin-top:.2rem}
+.bahan{display:flex;flex-wrap:wrap;gap:.5rem}
+.bahan :is(a,button){display:inline-flex;align-items:center;min-height:2.75rem;padding:.35rem .9rem;border-radius:10px;border:1px solid var(--garis);background:none;text-decoration:none;cursor:pointer;font-size:1rem}
+.berkas{display:inline-flex;align-items:center;font-weight:600;margin-right:.4rem}
+.isi p .berkas{display:inline;margin:0}
+.bahan>.berkas:first-child::before{content:"Bahan:";font-weight:400;margin-right:.35rem;color:var(--redup)}
+.bahan a{background:var(--muka2);border-color:var(--muka2);font-weight:600}
+.bahan :is(a,button):hover{border-color:var(--redup)}
+code{font:.88em ui-monospace,Consolas,monospace;background:var(--muka2);border-radius:5px;padding:.1em .35em;overflow-wrap:anywhere}
+
+input[type=checkbox]{appearance:none;flex:none;width:1.75rem;height:1.75rem;border:2px solid var(--redup);border-radius:50%;cursor:pointer;display:grid;place-items:center;
+  background:linear-gradient(var(--aksen),var(--aksen)) bottom/100% 0 no-repeat;transition:background-size .3s,border-color .3s}
+input[type=checkbox]:hover{border-color:var(--aksen)}
+input[type=checkbox]:checked{background-size:100% 100%;border-color:var(--aksen)}
+input[type=checkbox]:checked::after{content:"";width:.4rem;height:.78rem;border:solid var(--diaksen);border-width:0 2.5px 2.5px 0;transform:translateY(-.08rem) rotate(42deg)}
+.centang{display:flex;align-items:center;gap:.75rem;cursor:pointer}
+/* tertutup: bulatan di kanan baris. Terbuka: tombol besar di bawah. */
+.sesi .centang{position:absolute;top:0;right:0;padding:1.05rem 1.1rem}
+.sesi .centang span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sesi details[open]+.centang{position:static;margin:0 1.1rem 1.1rem;padding:.6rem 1.4rem .6rem .9rem;min-height:3.25rem;border-radius:14px;background:var(--aksen);color:var(--diaksen);font-weight:600;justify-content:center}
+.sesi details[open]+.centang span{position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+.sesi details[open]+.centang input{border-color:var(--diaksen);--aksen:var(--diaksen)}
+.sesi details[open]+.centang input:checked::after{border-color:var(--tanda)}
+.sesi.beres details[open]+.centang{background:var(--muka2);color:var(--teks)}
+.sesi.beres details[open]+.centang input{border-color:var(--teks);background-image:linear-gradient(var(--teks),var(--teks))}
+.sesi.beres details[open]+.centang input:checked::after{border-color:var(--muka)}
+
+/* tujuh hari */
+#hari{margin-top:1.4rem;display:grid;gap:.6rem}
+.hari{display:grid;gap:.6rem;padding:.9rem 1.1rem;border-radius:16px;background:var(--muka)}
+.hari.kini{outline:2px solid var(--aksen)}
+.hari.kosong{background:none;border:1px dashed var(--garis)}
+.hari h3{font-size:1.125rem}
+.hari h3 span{font-weight:400;font-size:.9375rem;color:var(--redup);margin-left:.5rem;letter-spacing:0}
+.hari ul{display:grid;gap:.6rem}
+.hari li{display:grid;grid-template-columns:4rem 1fr;gap:0 .75rem;align-items:start;line-height:1.4}
+.hari li .jam{justify-self:start}
+.hari a{text-decoration-color:transparent}.hari a:hover{text-decoration-color:currentColor}
+.hari small{display:block;color:var(--redup);font-size:.9375rem}
+.hari .sudah>:last-child{color:var(--redup);text-decoration:line-through}
+
+/* roadmap: satu jalur, bulan tiap tahap terisi sendiri */
+#tahap{margin-top:1.4rem}
+.tahap{position:relative;padding-bottom:.75rem}
+.tahap:not(:last-child)::before{content:"";position:absolute;left:1.45rem;top:3rem;bottom:-1rem;width:2px;background:var(--garis)}
+.tahap>summary{position:relative;display:grid;grid-template-columns:2.9rem 1fr;gap:.9rem;cursor:pointer;list-style:none;border-radius:16px}
+.tahap>summary svg{width:2.9rem;height:2.9rem;display:block;margin-top:.8rem;border-radius:50%;box-shadow:0 0 0 5px var(--latar)}
+.tahap>summary>div:last-child{background:var(--muka);border-radius:16px;padding:.9rem 1.1rem 1rem}
+.tahap>summary:hover h3{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.tahap h3{font-size:1.25rem}
+summary :is(h3,b)::after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 0 .22em .6em;border:solid var(--redup);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details[open]>summary :is(h3,b)::after{transform:translateY(.2em) rotate(225deg)}
+.tahap .info{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;color:var(--redup);font-size:.9375rem;margin-top:.15rem}
+.tahap .kini{color:var(--teks);margin-top:.5rem}
+.batang{height:.5rem;border-radius:1rem;background:var(--muka2);margin-top:.6rem;overflow:hidden}
+.batang i{display:block;height:100%;border-radius:1rem;background:var(--w)}
+.dalam{margin:.75rem 0 1rem;padding-left:0;position:relative;background:var(--latar)}
+.dalam>p{margin-bottom:.5rem}
+.dalam h4{font-size:1.0625rem;font-weight:600;margin:1.4rem 0 .4rem}
+.baris{display:grid;grid-template-columns:1.75rem 1fr;gap:0 .9rem;border-top:1px solid var(--garis);scroll-margin-top:5.5rem}
+.baris>input{margin-top:.7rem}
+.baris summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;padding:.75rem 0;cursor:pointer;list-style:none}
+.baris summary:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.baris summary b{font-weight:500}
+.baris summary span{color:var(--redup);font-size:.9375rem}
+.baris .isi{padding:.25rem 0 1.5rem}
+.alasan{margin-top:1.5rem;background:var(--muka);border-radius:16px;padding:.9rem 1.1rem}
+.alasan summary{cursor:pointer;list-style:none}.alasan b{font-weight:600}.alasan p{margin-top:.6rem}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+th,td{text-align:left;vertical-align:top;padding:.65rem .75rem .65rem 0;border-top:1px solid var(--garis);font-weight:400}
+thead th{border:0;color:var(--redup);font-size:.9375rem;vertical-align:bottom}
+tbody th{font-weight:600}
+td.angka{white-space:nowrap}
+
+/* atur */
+.isian{display:grid;gap:1rem;margin-top:1.4rem;max-width:40rem}
+.isian fieldset{border:0;background:var(--muka);border-radius:16px;padding:1rem 1.1rem;display:grid;gap:.75rem}
+.pindah{background:var(--muka);border-radius:16px;padding:1rem 1.1rem;display:grid;gap:.6rem}.pindah h3{font-size:1.125rem}
+.isian legend{float:left;font-weight:600;font-size:1.125rem;padding:0}
+.isian label{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem}
+.isian input:not([type=checkbox]),.isian select{flex:none;background:var(--latar);border:1px solid var(--redup);border-radius:10px;min-height:2.75rem;padding:.3rem .7rem}
+#salinan{width:100%;max-width:42rem;min-height:9rem;background:var(--latar);color:inherit;border:1px solid var(--redup);border-radius:10px;padding:.75rem;font:inherit}
+#pemberitahuan{position:fixed;left:50%;bottom:5.75rem;transform:translateX(-50%);z-index:3;background:var(--teks);color:var(--latar);font-weight:600;border-radius:10px;padding:.7rem 1.1rem;width:max-content;max-width:calc(100vw - 2rem)}
+#pemberitahuan:empty{padding:0;background:none}
+
+@media (max-width:43.99rem){
+  tr{display:grid;grid-template-columns:1fr 4.5rem 4.5rem;border-top:1px solid var(--garis)}
+  thead tr{border:0}thead th:last-child{display:none}
+  th,td{border:0;padding-bottom:.2rem}td:last-child{grid-column:1/-1;padding:0 0 .8rem;font-size:.9375rem}
+}
+@media (min-width:44rem){
+  .halaman{padding-inline:2rem}
+  .hari{grid-template-columns:8rem 1fr;gap:1.25rem;padding:1rem 1.25rem}
+  .hari h3 span{display:block;margin:.1rem 0 0}
+  .sesi summary{padding-left:1.5rem}.sesi .isi{padding-inline:1.5rem}.sesi details[open]+.centang{margin:0 1.5rem 1.5rem;width:max-content}
+  .dalam{margin-left:3.8rem}
+}
+@media (min-width:64rem){
+  .halaman{display:grid;grid-template-columns:1fr 19rem;gap:0 3.5rem;padding-top:0;padding-bottom:4rem}
+  nav{position:sticky;inset:0 auto auto;grid-column:1/-1;background:var(--latar);border:0;padding:1rem 0;margin-bottom:1.5rem}
+  nav ul{display:flex;gap:.4rem;max-width:none;margin:0}
+  nav a{display:flex;align-items:center;gap:.6rem;padding:.55rem 1.1rem .55rem .85rem;font-size:1.0625rem}
+  nav svg{width:1.35rem;height:1.35rem}
+  main{grid-column:1;grid-row:2}
+  .malam,body:not([data-bagian=hari-ini]) .malam{display:block;grid-column:2;grid-row:2;align-self:start;position:sticky;top:5.5rem;padding:1.75rem 1.5rem;margin:0}
+  .malam canvas{margin-bottom:1.4rem}
+  #hitung{font-size:1.375rem}
+  #pemberitahuan{bottom:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-bagian="hari-ini">
+<div class="halaman">
+  <nav aria-label="Menu"><ul>
+    <li><a href="#hari-ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>Hari ini</a></li>
+    <li><a href="#minggu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/></svg>7 hari</a></li>
+    <li><a href="#roadmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 18.5H16a3.2 3.2 0 0 0 0-6.5H8a3.2 3.2 0 0 1 0-6.5h7.5"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="5.5" r="2.3"/></svg>Roadmap</a></li>
+    <li><a href="#atur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h8M17 7.5h3M4 16.5h3M12 16.5h8"/><circle cx="14.5" cy="7.5" r="2.4"/><circle cx="9.5" cy="16.5" r="2.4"/></svg>Atur</a></li>
+  </ul></nav>
+  <aside class="malam" aria-label="Kemajuan">
+    <canvas id="bulan" role="img" aria-label="Bulan yang terisi seiring sesi selesai"></canvas>
+    <div><p id="hitung"></p><p id="ramal" class="redup"></p></div>
+  </aside>
+  <main>
+    <p id="pesan" role="status"></p>
+    <section id="hari-ini">
+      <h1 id="tanggal" tabindex="-1">Membuka jadwal</h1>
+      <p id="ringkas" class="redup"></p>
+      <ol id="daftar"></ol>
+    </section>
+
+    <section id="minggu" hidden>
+      <h2 tabindex="-1">Tujuh hari ke depan</h2>
+      <p class="redup">Kalau satu malam terlewat, biarkan saja. Sesinya pindah ke hari berikutnya.</p>
+      <div id="hari"></div>
+    </section>
+
+    <section id="roadmap" hidden>
+      <h2 tabindex="-1">Roadmap</h2>
+      <p class="redup">Kerjakan dari atas ke bawah. Klik satu tahap untuk melihat sesinya.</p>
+      <div id="tahap"></div>
+      <details class="alasan">
+        <summary><b>Kenapa ini yang dipelajari</b></summary>
+        <p class="redup">Angkanya dari <a href="https://anakdata.id/pasar-kerja" target="_blank" rel="noopener">data lowongan anakdata.id</a> per 13 Desember 2026: 34 iklan data scientist dan 166 iklan data analyst. Tanda hubung berarti tidak masuk lima besar di halaman itu.</p>
+        <table>
+          <thead><tr><th scope="col">Yang diminta</th><th scope="col">Data scientist</th><th scope="col">Data analyst</th><th scope="col">Dilatih di</th></tr></thead>
+          <tbody id="skil"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <section id="atur" hidden>
+      <h2 tabindex="-1">Atur</h2>
+      <p class="redup">Perubahan langsung tersimpan, dan semua tanggal dihitung ulang.</p>
+      <form class="isian" id="form">
+        <fieldset><legend>Jam belajar</legend>
+          <label>Malam mulai <input type="time" name="malam" required></label>
+          <label>Sesi tiap malam <select name="sesi"><option value="1">1 sesi, 45 menit</option><option value="2">2 sesi, 1 jam 40 menit</option></select></label>
+          <label>Pagi di hari libur mulai <input type="time" name="pagi" required></label>
+          <label>Hari Sabtu saya juga bekerja <input type="checkbox" name="sabtu"></label>
+        </fieldset>
+        <fieldset><legend>Jeda untuk UAS atau libur panjang</legend>
+          <label>Mulai <input type="date" name="jedaDari"></label>
+          <label>Sampai <input type="date" name="jedaSampai"></label>
+        </fieldset>
+        <fieldset><legend>Tampilan</legend>
+          <label>Warna <select name="warna"><option value="jam">Ikut jam</option><option value="terang">Selalu terang</option><option value="gelap">Selalu gelap</option></select></label>
+          <p class="redup">Ikut jam berarti terang dari pukul 06.00 sampai 17.00, lalu gelap.</p>
+        </fieldset>
+      </form>
+      <div class="isian"><div class="pindah">
+        <h3>Pindahkan centang ke perangkat lain</h3>
+        <p class="redup">Centangmu tersimpan di browser ini. Untuk HP atau laptop lain, salin tautan ini lalu buka di sana. Centang di sana digabung, tidak dihapus.</p>
+        <div class="bahan" id="pindah"></div>
+      </div></div>
+    </section>
+  </main>
+</div>
+<div id="pemberitahuan" role="status"></div>
+
+<script>"use strict"; {
+/* ---------- isi roadmap ---------- */
+const M = {
+  ps: ["Panduan skripsi"],
+  sidang: ["Latihan sidang"],
+  pd: ["Panduan dashboard"],
+  rakit: ["Rakit di Power BI"],
+  id: ["Latihan interview dashboard"],
+  web: ["Dashboard web", "https://candraasmarul.github.io/dashboard/"],
+  pc: ["Panduan churn"],
+  ic: ["Latihan interview churn"],
+  pk: ["Panduan credit scoring"],
+  pp: ["Panduan harga pangan"],
+  aplikasi: ["Pratinjau aplikasi"],
+  ik: ["Latihan interview credit scoring"],
+  sim: ["Simulator interview"],
+};
+// S(id, judul, langkah, pertanyaan, bahan, lain). Id dipakai menyimpan centang, jadi jangan diganti.
+const S = (id, j, l, p, m = "", lain = {}) => ({ id, j, l, p, m: m ? m.split(" ") : [], ...lain });
+const sendiri = "Tulis sendiri sampai jalan, baru buka kuncinya. Hasil yang sama dengan cara berbeda tetap benar";
+const rekam = ["Jawab dengan suara keras sambil direkam, tanpa membuka contoh jawaban", "Dengarkan rekamannya, lalu tandai jawaban yang berputar-putar", "Baca contoh jawabannya, lalu ulangi yang ditandai"];
+const tesSql = (id, no, isi, p, buka) => S(id, `Tes SQL, soal ${no}`, [buka || "Buka 01_sql.ipynb", isi, "Kerjakan tanpa bantuan AI. Kalau buntu, buka petunjuk dulu, baru kuncinya", "Catat soal yang butuh lebih dari sekali coba, untuk diulang minggu depan"], p, "", { f: "tes" });
+const tesPy = (id, nama, no, isi, p) => S(id, `${nama}, soal ${no}`, ["Buka 02_python.ipynb", isi, "Kerjakan tanpa bantuan AI. Kalau buntu, buka petunjuk dulu, baru kuncinya"], p, "", { f: "tes" });
+const online = (id, n, nama, p) => S(id, `Tes online ${n}: ${nama}`, ["Siapkan 60 menit tanpa gangguan, tanpa catatan dan tanpa AI", `Kerjakan tes_online_${n}.ipynb: 10 pilihan ganda, 2 soal SQL, 2 soal Python`, "Pakai 30 menit sesudahnya untuk membahas yang salah"], p, "", { f: "tes", dobel: true });
+
+
+const TAHAP = [
+{ id: "skripsi", nama: "Skripsi: paham dan siap sidang", f: "skripsi",
+  kenapa: "Ini yang menentukan kelulusanmu, dan dasarnya dipakai lagi di semua proyek berikutnya: data latih, data uji, overfitting, dan F1.",
+  lulus: "kamu bisa menjawab 31 pertanyaan sidang tanpa membuka contoh jawaban.",
+  sesi: [
+  S("s-inti", "Inti skripsi dan istilah dasar", ["Baca “Inti skripsi dalam lima kalimat” dan tabel istilah dasar"], "Apa masalah yang diangkat skripsimu, dan apa hasilnya?", "ps", { sudah: true }),
+  S("s-dataset", "Kenapa dataset harus adil", ["Baca bagian “Kenapa dataset harus adil”", "Bandingkan 20 hoaks dan 20 berita valid di data\\dataset_skripsi.csv"], "Sebutkan lima petunjuk semu di data mentah dan cara membuangnya.", "ps", { sudah: true }),
+  S("s-tfidf", "TF-IDF, dari teks menjadi angka", ["Hitung ulang contoh tiga kalimat dengan kalkulator"], "Kenapa kata “presiden” yang ada di semua teks justru mendapat bobot paling kecil?", "ps", { sudah: true }),
+  S("s-klasik", "SVM dan Logistic Regression, lalu arti α dan C", ["Lanjutkan dari SVM: kenapa dipilih garis dengan jalan paling lebar, lalu bedakan C besar dan C kecil", "Baca contoh timbangan kata di Logistic Regression. Ingat patokannya: jumlah 0 berarti 50%, +2 berarti 88%, −2 berarti 12%", "Ulang Naive Bayes: apa yang rusak kalau sebuah kata tidak pernah muncul di satu kelas"], "Apa gunanya α di Naive Bayes, dan apa yang terjadi pada garis SVM kalau C dibuat besar?", "ps"),
+  S("s-baseline", "Jalankan tiga model klasik di laptop", ["Buka Anaconda Prompt, ketik cd /d lalu tempel lokasi folder di dalam tanda kutip", "Ketik pip install -r requirements.txt, lalu python train_baseline.py. Pelatihannya sekitar 1 menit", "Buka hasil\\tabel_baseline.csv. F1 makronya harus 0,958 (Naive Bayes), 0,960 (SVM), dan 0,961 (Logistic Regression)", "Baca penjelasan GridSearchCV di panduan, bagian “Jalan-jalan di kode”"], "Bagaimana setelan terbaik dipilih tanpa mengintip data uji?", "ps"),
+  S("s-indobert", "IndoBERT: token, dilatih awal, fine-tuning", ["Baca bagian IndoBERT di panduan sampai tabel empat setelan", "Tulis beda dilatih awal dan fine-tuning dengan kalimatmu sendiri", "Hitung kenapa satu epoch berisi 136 perbaikan, dari 2.166 teks dan batch 16"], "Kenapa “polisi menangkap menteri” dan “menteri menangkap polisi” berbeda bagi IndoBERT, tetapi sama bagi model yang hanya menghitung kata?", "ps"),
+  S("s-colab", "Latih IndoBERT di Google Colab", ["Unggah indobert_colab.ipynb ke Google Colab, lalu pilih GPU T4 di menu Runtime", "Jalankan semua sel, kira-kira 10 menit. Notebook ini belum pernah dicoba di Colab, jadi kalau ada error, kirim pesannya ke Claude", "Ekstrak hasil_indobert.zip ke folder hasil", "Catat F1 makro dari percobaanmu sendiri"], "Berapa F1 makro hasilmu, dan kenapa boleh sedikit berbeda dari 0,977?", "ps"),
+  S("s-kurva", "Kurva belajar dan overfitting", ["Buka hasil\\kurva_indobert.png dan tabel loss di panduan", "Tunjuk epoch saat loss validasi mulai naik, padahal loss latih terus turun", "Bandingkan dengan kurva dari Colab-mu"], "Kenapa model dari epoch pertama yang dipakai, padahal loss latih di epoch keempat jauh lebih kecil?", "ps"),
+  S("s-matrix", "Hitung akurasi, presisi, recall, dan F1 dengan tangan", ["Pakai angka Logistic Regression: 295 hoaks tertangkap, 15 hoaks lolos, 9 salah tuduh, 301 valid benar", "Hitung dengan kalkulator, lalu cocokkan: akurasi 96,1%, presisi 97,0%, recall 95,2%, F1 96,1%", "Ulangi untuk kelas valid. F1-nya harus 96,2%"], "Kenapa akurasi 82% di prototipe pertamamu tidak membuktikan apa-apa?", "ps"),
+  S("s-mcnemar", "Rentang kepercayaan, uji McNemar, dan data uji luar", ["Baca ketiga bagian itu di panduan", "Bandingkan 18 lawan 8 di data uji dengan 97 lawan 18 di teks 2024 sampai 2026", "Ingat dua kelemahan yang harus kamu sebut lebih dulu: unggahan yang isinya benar dan cuitan sehari-hari"], "Kenapa keunggulan IndoBERT belum bisa disebut nyata di data uji, tetapi bisa di teks 2024 sampai 2026?", "ps"),
+  S("s-kelabui", "Kelabui modelnya di aplikasi", ["Di Anaconda Prompt, ketik streamlit run app.py", "Kerjakan Latihan 1 di panduan: tempel dua teks karangan itu, tebak dulu hasilnya", "Buka hasil\\contoh_salah.csv, baca sepuluh baris, lalu tulis dugaanmu kenapa modelnya salah"], "Apa yang sebenarnya dikenali model ini, dan apa yang tidak bisa dikenalinya?", "ps"),
+  S("s-sidang-1", "Latihan sidang: latar belakang, 9 pertanyaan", rekam, "Kenapa akurasi 99,8% pada data mentah justru menjadi masalah?", "sidang"),
+  S("s-sidang-2", "Latihan sidang: metode, 9 pertanyaan", rekam, "Kenapa model klasik tetap dipakai kalau IndoBERT lebih baik?", "sidang"),
+  S("s-sidang-3", "Latihan sidang: hasil dan keterbatasan, 13 pertanyaan", rekam, "Apa dua kelemahan terbesar skripsimu, dan apa penyebabnya?", "sidang"),
+  S("s-cerita", "Cerita dua menit, lalu ulangi yang tersendat", ["Ceritakan skripsimu ke satu orang yang bukan anak IT dalam dua menit", "Minta orang itu mengulang masalah dan hasilnya. Kalau keliru, sederhanakan ceritamu", "Ulangi pertanyaan sidang yang masih tersendat"], "Ceritakan skripsimu dalam dua menit tanpa satu pun istilah teknis.", "sidang ps"),
+]},
+{ id: "jual", nama: "SQL dan dashboard penjualan", f: "jual",
+  kenapa: "SQL diminta 74% iklan data scientist dan 48% iklan data analyst. Lowongan data analyst juga lima kali lebih banyak, dan lebih sering menerima pengalaman satu tahun atau kurang.",
+  lulus: "kamu bisa menulis query tanpa melihat kunci, dan punya dashboard Power BI buatan sendiri.",
+  sesi: [
+  S("d-jalan", "Jalankan proyek penjualan dari atas ke bawah", ["Buka folder proyeknya di VS Code, lalu analisis_penjualan.ipynb dengan kernel base", "Klik Run All. Selesainya sekitar 1 menit, di laptop bisa beberapa menit", "Baca cerita 1 menit di panduan, lalu cari enam angka wajibnya di notebook"], "Apa arti 96.202, 97%, 6,8%, dan 72% di proyek ini?", "pd"),
+  S("d-cerita", "Coba dashboard web, lalu latih cerita 1 menit", ["Coba semua filter di dashboard web, misalnya Rio de Janeiro", "Tutup kolom jawaban di tabel 12 pertanyaan bisnis, lalu jawab sebisamu", "Rekam cerita 1 menitmu: siapa, apa yang dikerjakan, temuan, saran"], "Ceritakan proyek penjualan dalam 1 menit, lengkap dengan tiga sarannya.", "pd web"),
+  S("d-grain", "Satu baris mewakili apa, dan JOIN yang menggandakan angka", ["Baca konsep 1 sampai 3 sambil membuka sql\\01_tabel_pesanan.sql", "Bacakan kelima langkah di file itu, satu kalimat per langkah", "Hitung ulang contoh di konsep 2: R$ 46,80 yang membengkak menjadi R$ 93,60"], "Kenapa tabel barang harus diringkas dulu sebelum digabung dengan pembayaran?", "pd"),
+  S("d-sql-1", "WHERE, GROUP BY, HAVING, dan CASE WHEN", ["Baca konsep 4", "Buka belajar\\latihan_sql.ipynb, lalu kerjakan soal 1 dan 2", sendiri], "Apa beda WHERE dan HAVING, dan kenapa SUM(telat) / COUNT(*) bisa menghasilkan 0?", "pd"),
+  S("d-sql-2", "Latihan SQL, soal 3 sampai 6", ["Buka belajar\\latihan_sql.ipynb. Soal 3 HAVING, soal 4 CASE WHEN, soal 5 dua kelompok dalam satu baris, soal 6 fungsi tanggal", sendiri, "Tulis ulang satu soal yang paling lama kamu kerjakan"], "Bagaimana menampilkan persen telat 2017 dan 2018 berdampingan dalam satu baris?", "pd"),
+  S("d-window", "CTE, window function, dan LEFT JOIN", ["Baca konsep 5 sampai 7", "Jalankan contoh LAG dan SUM OVER, lalu cocokkan tiga baris pertamanya dengan panduan", "Bacakan tiap CTE di sql\\01_tabel_pesanan.sql dalam satu kalimat"], "Apa beda GROUP BY dan window function? Lalu apa beda LAG, RANK, dan ROW_NUMBER?", "pd"),
+  S("d-sql-3", "Latihan SQL, soal 7 sampai 9", ["Buka belajar\\latihan_sql.ipynb. Soal 7 JOIN, soal 8 mencari yang tidak punya pasangan, soal 9 CTE dua tingkat", sendiri], "Bagaimana mencari pesanan yang tidak punya ulasan?", "pd"),
+  S("d-sql-4", "Latihan SQL, soal 10 sampai 12", ["Buka belajar\\latihan_sql.ipynb. Soal 10 juara tiap kelompok, soal 11 angka kumulatif, soal 12 LAG", sendiri], "Bagaimana mengambil satu kategori terlaris di setiap negara bagian?", "pd"),
+  S("d-pbi-1", "Power BI langkah 1: pasang dan masukkan data", ["Pasang Power BI Desktop dari Microsoft Store", "Tutup browser dan game dulu, karena Power BI butuh RAM kosong minimal 2 GB", "Buka dashboard\\data_dashboard.xlsx, centang pesanan, lalu klik Load", "Simpan sebagai dashboard\\dashboard_penjualan.pbix"], "Kenapa tanggal_beli harus terbaca sebagai tanggal, sedangkan bulan tetap teks?", "rakit"),
+  S("d-pbi-2", "Power BI langkah 2 dan 3: enam measure, enam kartu", ["Buka dashboard\\dashboard_penjualan.pbix", "Buat enam measure dari tabel di panduan, satu per satu", "Tampilkan dalam visual Card, lalu ubah Display units menjadi None", "Cocokkan: 13.179.599, 96.202, 137,00, 6,8%, 4,16, dan 3,2%"], "Kenapa angka di dashboard memakai measure, dan apa kerja CALCULATE?", "rakit"),
+  S("d-pbi-3", "Power BI langkah 4: empat grafik", ["Buka dashboard\\dashboard_penjualan.pbix", "Klik area kosong dulu setiap kali membuat grafik baru", "Urutkan bulan menurut waktu, lalu ambil 10 kategori teratas dengan Top N", "Cocokkan: penjualan tertinggi November 2017, telat tertinggi Maret 2018 sebesar 19,0%"], "Kenapa grafik per bulan harus diurutkan menurut waktu, bukan menurut nilai terbesar?", "rakit"),
+  S("d-pbi-4", "Power BI langkah 5: tabel dan tiga filter", ["Buka dashboard\\dashboard_penjualan.pbix", "Tambahkan tabel negara bagian dan tiga slicer: tanggal, negara bagian, kategori", "Cocokkan keempat baris tabel pencocokan satu per satu", "Kalau berbeda, cek dulu filter yang masih aktif, baru rumusnya"], "Berapa persen pesanan Rio yang telat dari November 2017 sampai Maret 2018, dan apa pembandingnya?", "rakit"),
+  S("d-pbi-5", "Power BI langkah 6 dan 7: rapikan dan pamerkan", ["Beri judul halaman berisi temuan, bukan nama grafik", "Pakai dua warna saja: satu untuk penjualan, satu untuk telat", "Simpan tangkapan layarnya sebagai hasil\\dashboard_powerbi.png, lalu pasang di README"], "Siapa yang akan mengambil keputusan setelah melihat dashboard-mu, dan keputusan apa?", "rakit"),
+  S("d-adil", "Perbandingan yang adil, lalu dari angka ke tindakan", ["Baca konsep 8 dan 9", "Jelaskan kenapa semua pelanggan harus diberi waktu 180 hari yang sama", "Pilih satu angka, lalu tulis pembanding dan tindakannya"], "Kenapa nilai p 0,088 dibaca “buktinya belum cukup”, bukan “terbukti tidak berpengaruh”?", "pd"),
+  S("d-mandiri", "Tugas mandiri: analisis cara pembayaran", ["Buka tugas mandiri di akhir belajar\\latihan_sql.ipynb", "Jawab dengan query buatanmu sendiri, tanpa meminta kode ke Claude", "Tambahkan hasilnya ke analisis_penjualan.ipynb sebagai bagian baru"], "Apa temuanmu sendiri soal cara pembayaran, dan apa saranmu?", "pd"),
+  S("d-tanya-1", "Latihan interview dashboard, pertanyaan 1 sampai 15", rekam, "Ceritakan satu temuan terpenting proyek ini dan tindakan yang kamu sarankan.", "id"),
+  S("d-tanya-2", "Latihan interview dashboard, pertanyaan 16 sampai 30", rekam, "Bagaimana kamu memastikan angka di dashboard-mu benar?", "id"),
+  { ...tesSql("t-sql-a1", "1 sampai 4", "Belum pernah memesan, total belanja, kelengkapan data, ongkir per kota", "Kenapa LEFT JOIN bisa berubah menjadi JOIN biasa kalau tabel kanannya disaring di WHERE?", "Buka 01_sql.ipynb, baca “Cara menjawab soal SQL di depan pewawancara” dulu"), g: "Latihan tes" },
+  tesSql("t-sql-a2", "5 sampai 8", "Pesanan bulan Mei, email ganda, persen diskon, ulasan buruk", "Kenapa batas bulan Mei lebih aman ditulis “sebelum 1 Juni” daripada “sampai 31 Mei”?"),
+  tesPy("t-pandas-1", "Tes pandas", "9 sampai 11", "Bersihkan akun ganda, teks harga menjadi angka, ringkasan per kota", "Kenapa email harus dirapikan dulu sebelum baris ganda dibuang?"),
+  tesPy("t-pandas-2", "Tes pandas", "12 sampai 14", "Gabung tabel tanpa menambah baris, bulan menjadi kolom, isi kosong dengan median", "Bagaimana memastikan jumlah baris tidak bertambah setelah dua tabel digabung?"),
+  tesPy("t-pandas-3", "Tes pandas", "15 dan 16", "Dua pesanan terbesar tiap kota, deret harian yang lengkap", "Bagaimana memunculkan tanggal yang tidak punya pesanan?"),
+  online("t-online-1", 1, "dasar", "Dari soal yang salah, mana yang karena belum paham dan mana yang karena terburu-buru?"),
+  tesSql("t-sql-b1", "9 sampai 11", "Gaji tertinggi kedua, dua tingkat teratas tiap divisi, gaji di atas atasan", "Apa beda RANK, DENSE_RANK, dan ROW_NUMBER kalau ada dua gaji yang sama?"),
+  tesSql("t-sql-b2", "12 dan 13", "Tiga menu terlaris tiap kategori, perubahan penjualan per bulan", "Kenapa hasil window function tidak bisa langsung disaring di WHERE?"),
+  tesSql("t-sql-b3", "14 sampai 16", "Bulan menjadi kolom, sumbangan tiap kategori, rata-rata bergerak 7 hari", "Bagaimana mengubah bulan menjadi kolom dengan CASE WHEN?"),
+  tesSql("t-sql-b4", "17 dan 18", "Ulasan terakhir saja, pelanggan baru atau pelanggan lama", "Bagaimana mengambil baris terakhir dari setiap pesanan?"),
+  tesSql("t-sql-b5", "19 dan 20", "Median nilai pesanan, tanggal tanpa pesanan", "Bagaimana menghitung median kalau databasenya tidak punya fungsi MEDIAN?"),
+]},
+{ id: "churn", nama: "Prediksi churn", f: "churn",
+  kenapa: "Machine learning diminta 82% iklan data scientist. Datanya sama dengan yang dipakai DQLab di sesi 3, 6, dan 7, jadi keduanya saling menguatkan.",
+  lulus: "kamu bisa menulis versi mini modelnya dari nol dan menjelaskan dari mana batas 30%.",
+  sesi: [
+  S("c-cerita", "Kenali cerita dan datanya", ["Buka churn_prediction.ipynb di VS Code dengan kernel churn, lalu Run All", "Baca cerita 1 menit, alur proyek, dan notebook bagian 1 sampai 3", "Jawab pertanyaan interview 1 dan 2"], "Ceritakan proyek churn dalam 1 menit: masalah, cara, hasil, saran.", "pc ic"),
+  S("c-ukur", "Data uji, akurasi yang menipu, precision, dan recall", ["Baca konsep 1 sampai 4", "Hitung dengan tangan: recall 288 dari 374, precision 288 dari 543"], "Kenapa model yang selalu menjawab “setia” bisa berakurasi 73,5% tetapi tidak berguna?", "pc"),
+  S("c-hitung-1", "Evaluasi di notebook, lalu hitungan 1", ["Baca notebook bagian 5 dan 9", "Kerjakan hitungan 1: batas naik dari 30% ke 45%", "Jawab pertanyaan interview 12, 13, 14, dan 18"], "Kalau batasnya dinaikkan, mana yang naik dan mana yang turun: recall atau precision?", "pc ic"),
+  S("c-model", "Logistic Regression, XGBoost, overfitting, kalibrasi", ["Baca konsep 5 sampai 7", "Bandingkan skor latih dan validasi di tabel overfitting", "Lihat grafik kalibrasi, lalu jelaskan titik biru dan titik oranye"], "Dari mana kamu tahu sebuah model menghafal, bukan belajar?", "pc"),
+  S("c-banding", "Membandingkan dan menyetel model", ["Baca notebook bagian 6, 7, dan 8a", "Cari angka 17 dari 20 putaran, lalu artikan", "Jawab pertanyaan interview 15, 16, dan 20"], "Kenapa SMOTE dan bobot kelas tidak dipakai di proyek ini?", "pc ic"),
+  S("c-uang", "Batas 30%, SHAP, dan sebab-akibat", ["Baca konsep 8 sampai 10", "Hitung ulang titik impasnya: 70 dibagi 234", "Baca satu contoh SHAP, pelanggan 5178-LMXOP"], "Dari mana datangnya batas 30%, dan apa yang terjadi kalau tawaran hanya berhasil 20%?", "pc"),
+  S("c-hitung-2", "Hitungan 2 dan 3, lalu dampak bisnis", ["Baca notebook bagian 8b, 10, dan 11", "Kerjakan hitungan 2 dan 3", "Jawab pertanyaan interview 10, 11, 17, dan 19"], "Kenapa kontrak dua tahun belum tentu penyebab pelanggan bertahan?", "pc ic"),
+  S("c-sql-1", "SQL churn 1 dan 2", ["Baca notebook bagian 2", "Kerjakan SQL 1 dan SQL 2 di sel baru", "Jawab pertanyaan interview 5 dan 6"], "Bagaimana menampilkan kelompok yang churn-nya di atas rata-rata semua pelanggan?", "pc ic"),
+  S("c-sql-2", "SQL churn 3 dan 4", ["Lanjutkan di churn_prediction.ipynb. SQL 3: tiga tagihan tertinggi tiap kontrak", "SQL 4: gabungkan skor model dengan data pelanggan", "Jawab pertanyaan interview 7 dan 8"], "Kenapa PARTITION BY dipakai untuk mengambil tiga teratas tiap kontrak?", "pc ic"),
+  S("c-kode-1", "Ubah kodenya, lihat akibatnya", ["Salin folder proyek menjadi churn-latihan, lalu kerjakan di salinan itu", "Kerjakan kode 1 sampai 4. Tebak dulu hasilnya sebelum menjalankan", "Jawab pertanyaan interview 4, 23, dan 25"], "Apa yang berubah dan apa yang tetap kalau RANDOM_STATE diganti dari 42 menjadi 7?", "pc ic"),
+  S("c-mini-1", "Versi mini dari nol: siapkan data", ["Buat notebook baru di folder proyek, tanpa menyontek dan tanpa Claude", "Muat dan bersihkan datanya", "Pisahkan data latih dan data uji"], "Kenapa data uji harus dipisahkan sebelum menghitung rata-rata untuk menyamakan skala?", "pc"),
+  S("c-mini-2", "Versi mini dari nol: latih dan ukur", ["Lanjutkan notebook buatanmu: latih Logistic Regression", "Hitung PR-AUC, recall, dan precision di batas 30%", "Bandingkan dengan jawaban kode 5: PR-AUC 0,63, recall 76%, precision 52%"], "Jelaskan setiap baris kodemu, dari memuat data sampai angka recall.", "pc"),
+  S("c-tambah", "Nilai p, Bonferroni, bootstrap", ["Baca konsep tambahan dan notebook bagian 14", "Hitung batas Bonferroni: 0,05 dibagi 19", "Pilih dua konsep, lalu jelaskan dengan suara keras"], "Kenapa batas nilai p harus diperketat kalau ada 19 uji?", "pc"),
+  S("c-tanya-1", "Latihan interview churn, pertanyaan 1 sampai 15", rekam, "Kenapa memilih PR-AUC, bukan akurasi?", "ic"),
+  S("c-tanya-2", "Latihan interview churn, pertanyaan 16 sampai 30", rekam, "Kalau perusahaan mau memakai model ini besok, apa yang kamu sarankan lebih dulu?", "ic"),
+  S("c-sendiri", "Satu analisis buatanmu sendiri", ["Pilih satu pertanyaan baru yang bisa dijawab dengan SQL", "Tulis query, hasil, dan kesimpulannya di notebook, tanpa meminta kode ke Claude", "Unggah ke repo churn-pelanggan"], "Apa pertanyaanmu, apa temuanmu, dan siapa yang bisa memakainya?", "pc"),
+  { ...tesPy("t-stat-1", "Statistik", "17 dan 18", "Rata-rata, varians, simpangan baku, lalu rentang kepercayaan dengan bootstrap", "Apa arti rentang kepercayaan 95% kalau dijelaskan ke orang yang tidak belajar statistik?"), g: "Latihan tes" },
+  tesPy("t-stat-2", "Statistik", "19 dan 20", "Apakah tombol baru berpengaruh, dan butuh berapa orang untuk A/B test", "Kenapa jumlah orang harus ditentukan sebelum A/B test dimulai?"),
+  tesPy("t-stat-3", "Statistik", "21 dan 22", "Peluang sakit kalau hasil tesnya positif, lalu uji permutasi", "Penyakitnya diderita 1% orang. Kenapa hasil tes positif hanya berarti peluang sakit sekitar 15%?"),
+  tesPy("t-py-1", "Python dasar", "1 sampai 3", "Hitung kata, dua angka dengan jumlah tertentu, kata yang paling sering", "Kenapa dict membuat pencarian pasangan angka jauh lebih cepat daripada dua loop?"),
+  tesPy("t-py-2", "Python dasar", "4 sampai 6", "Rata-rata per kota tanpa pandas, promo yang bertumpuk, rata-rata bergerak", "Bagaimana GROUP BY bekerja kalau ditulis dengan dict biasa?"),
+  tesPy("t-py-3", "Python dasar", "7 dan 8", "Terbesar kedua, rapikan nomor HP", "Masukan aneh apa saja yang harus kamu tanyakan sebelum menulis sebuah fungsi?"),
+  S("t-kasus1-1", "Kasus A/B test gratis ongkir: pahami soalnya", ["Buka kasus_1.ipynb, baca soalnya sampai selesai", "Tulis dengan kalimatmu sendiri: keputusan apa yang ditunggu, dan angka apa yang dibutuhkan", "Periksa datanya sebelum menghitung apa pun"], "Keputusan apa yang ditunggu dari analisis ini?", "", { f: "tes" }),
+  S("t-kasus1-2", "Kasus A/B test gratis ongkir: hitung", ["Lanjutkan kasus_1.ipynb: hitung hasil tiap kelompok", "Uji apakah selisihnya nyata, lalu beri rentangnya", "Cari satu hal yang bisa membuat kesimpulanmu keliru"], "Apakah selisihnya nyata, dan cukup besar untuk menutup biayanya?", "", { f: "tes" }),
+  S("t-kasus1-3", "Kasus A/B test gratis ongkir: sampaikan", ["Di kasus_1.ipynb, tulis rekomendasi dalam lima kalimat, kesimpulannya di depan", "Presentasikan 3 menit sambil direkam", "Bandingkan dengan kuncinya"], "Apa rekomendasimu dalam satu kalimat?", "", { f: "tes" }),
+  online("t-online-2", 2, "menengah", "Topik mana yang paling banyak mengurangi nilaimu, dan sesi mana yang perlu diulang?"),
+]},
+{ id: "kredit", nama: "Credit scoring", f: "kredit",
+  kenapa: "Skor kredit dipakai bank dan pinjaman online setiap hari, dan model ini bisa kamu hitung dengan tangan.",
+  lulus: "kamu bisa menghitung skor Rina tanpa kode, lalu menjelaskan kenapa pinjamannya ditolak.",
+  sesi: [
+  S("k-cerita", "Jalankan proyeknya dan latih cerita 1 menit", ["Baca README, lalu jalankan credit_scoring.ipynb dari awal sampai akhir", "Baca cerita 1 menit dan tabel bedanya dengan churn", "Rekam ceritamu: masalah, cara, hasil"], "Kenapa kamu punya dua proyek klasifikasi, dan apa bedanya?", "pk"),
+  S("k-data", "Gagal bayar, kebocoran data, ujian antar waktu", ["Baca notebook bagian 1 sampai 4 dan konsep 1 sampai 3", "Untuk lima kolom pilihanmu, tanyakan: apakah nilainya sudah diketahui saat orang mengajukan pinjaman?"], "Kenapa FICO yang ditarik setelah pinjaman berjalan tidak boleh dipakai?", "pk"),
+  S("k-bocor", "Percobaan A: masukkan kolom yang bocor", ["Salin notebook-nya dulu", "Tambahkan last_fico_range_low seperti di panduan, tebak hasilnya, lalu jalankan", "Baca pesan AssertionError dan jelaskan artinya"], "Kenapa Gini 0,87 justru tanda bahaya?", "pk"),
+  S("k-woe", "WOE dan IV", ["Baca notebook bagian 5 dan konsep 4", "Hitung ulang baris pertama tabel FICO: −0,34", "Kerjakan soal 1. Jawabannya harus 1,02"], "Apa arti WOE yang negatif?", "pk"),
+  S("k-poin", "Dari regresi logistik menjadi poin", ["Baca notebook bagian 6, lalu konsep 5 dan 6", "Hitung 72,13 × 0,549 × 1,016 dan cocokkan: 40 poin", "Kerjakan soal 2: peluang gagal bayar untuk skor 575"], "Apa arti skor yang naik 50 poin?", "pk"),
+  S("k-rina", "Hitung skor Rina dengan tangan", ["Buka hasil\\scorecard.xlsx", "Kerjakan soal 3: jumlahkan poin Rina mulai dari 570", "Ulangi dengan pinjaman $7.000, lalu lihat keputusannya berubah"], "Kenapa Rina ditolak? Sebutkan tiga alasan utamanya.", "pk"),
+  S("k-gini", "AUC, Gini, KS, PSI, dan kalibrasi", ["Baca notebook bagian 7 dan 8, lalu konsep 7 dan 9", "Cari 0,335 dan 0,245 di notebook, lalu jelaskan artinya"], "Kenapa PSI yang hijau tidak berarti modelnya aman?", "pk"),
+  S("k-hitung", "Soal 4 dan 5, lalu percobaan B", ["Soal 4: AUC, Gini, dan KS dari lima peminjam", "Soal 5: PSI", "Percobaan B di credit_scoring.ipynb: pakai hanya fitur dengan IV minimal 0,1"], "Kenapa fitur yang lemah sendirian tetap berguna kalau digabung?", "pk"),
+  S("k-uang", "Batas skor dari untung dan rugi", ["Baca notebook bagian 9 sampai 12 dan konsep 8", "Hitung ulang: 11,4 dibagi (11,4 + 40,8) menjadi 21,8%"], "Kenapa satu peminjam macet menghabiskan untung dari 3,6 peminjam lancar?", "pk"),
+  S("k-soal", "Soal 6 sampai 8, lalu percobaan C", ["Soal 6 titik impas baru, soal 7 kerugian yang diperkirakan, soal 8 SQL", "Percobaan C di credit_scoring.ipynb: ubah BIAYA menjadi 0.07, lalu baca akibatnya"], "Kalau biaya naik, batas skornya naik atau turun? Kenapa?", "pk"),
+  S("k-tambah", "Vintage, expected loss, dan bias seleksi", ["Baca konsep tambahan dan kamus istilah", "Jelaskan tiap konsep dalam satu paragraf dengan suara keras"], "Apa yang tidak diketahui model ini tentang pemohon yang dulu ditolak?", "pk"),
+  S("k-tanya-1", "Latihan interview credit scoring, pertanyaan 1 sampai 10", rekam, "Bagaimana kamu menjelaskan penolakan kepada pemohon?", "ik"),
+  S("k-tanya-2", "Latihan interview credit scoring, pertanyaan 11 sampai 21", rekam, "Kenapa memilih scorecard, padahal gradient boosting sedikit lebih akurat?", "ik"),
+  { ...tesSql("t-sql-c1", "21 dan 22", "DAU, MAU, stickiness, lalu corong sampai bayar", "Kalau DAU dibagi MAU hasilnya 20%, kira-kira berapa hari sebulan orang membuka aplikasinya?"), g: "Latihan tes" },
+  tesSql("t-sql-c2", "23 dan 24", "Keranjang yang dibayar dalam 30 menit, retensi hari ke-7", "Kenapa orang yang mendaftar setelah 23 Juni tidak dihitung di retensi hari ke-7?"),
+  tesSql("t-sql-c3", "25 dan 26", "Tabel kohort bulanan, aktif berturut-turut", "Apa yang dibaca dari satu baris tabel kohort?"),
+  tesSql("t-sql-c4", "27 dan 28", "Memecah aktivitas menjadi sesi, hasil A/B test", "Kenapa kejadian sebelum orang masuk eksperimen tidak boleh dihitung?"),
+  tesSql("t-sql-c5", "29 dan 30", "Pelanggan yang berhenti, menu yang sering dibeli bersama", "Bagaimana supaya pasangan nasi dan teh tidak terhitung dua kali?"),
+  tesPy("t-ml-1", "Machine learning", "23 dan 24", "Precision, recall, F1, dan ROC-AUC dari nol", "Apa arti AUC 0,8 kalau dijelaskan dengan pasangan?"),
+  tesPy("t-ml-2", "Machine learning", "25 dan 26", "Bagi data menurut waktu, lalu gradient descent", "Apa yang terjadi kalau langkah gradient descent terlalu besar?"),
+  tesPy("t-ml-3", "Machine learning", "27 dan 28", "k tetangga terdekat, lalu pipeline yang tahan data kotor", "Kenapa pengisian data kosong harus ada di dalam pipeline?"),
+  tesPy("t-ml-4", "Machine learning", "29 dan 30", "Temukan kebocorannya, lalu ambang yang paling murah", "Kenapa memilih 20 kolom sebelum validasi silang membuat skornya terlalu bagus?"),
+]},
+{ id: "pangan", nama: "Harga pangan: bagian buatanmu", f: "pangan",
+  kenapa: "Kesimpulannya kamu yang cari dan tulis. Bagian buatanmu sendiri paling mudah kamu pertahankan saat interview.",
+  lulus: "kamu bisa menjelaskan proyek ini 3 menit dengan temuan yang kamu cari sendiri.",
+  sesi: [
+  S("p-kenal", "Coba aplikasinya, lalu baca panduan", ["Di pratinjau aplikasi, ketik harga bahan yang baru kamu lihat di pasar", "Baca panduan satu halaman, terutama tabel lima istilahnya", "Jalankan analisis.ipynb dari atas sampai bawah"], "Tandanya hanya benar 45 dari 100 kali. Jadi apa gunanya?", "pp aplikasi"),
+  S("p-lonjak-1", "Bahan dan kota yang paling sering melonjak: hitung", ["Buka bagianku.ipynb, kerjakan 1a sampai 1c", "Ganti setiap ... dengan kodemu, lalu jalankan cek() di bawahnya", "Pakai hanya kota yang punya 60 bulan data atau lebih"], "Kenapa kota yang datanya sedikit gampang terlihat paling parah?", "pp"),
+  S("p-lonjak-2", "Bahan dan kota yang paling sering melonjak: simpulkan", ["Kerjakan 1d dan 1e di bagianku.ipynb. Tebak dulu hasilnya sebelum menghitung", "Bandingkan 10 kota teratas dan terbawah, perhatikan pulaunya", "Tulis kesimpulanmu dalam 3 sampai 5 kalimat"], "Pola apa yang terlihat, dan bagian mana yang masih dugaan?", "pp"),
+  S("p-batas-1", "Berapa kota yang layak ditandai: hitung", ["Kerjakan 2a dan 2b di bagianku.ipynb", "Bandingkan persen tepat dan persen tertangkap untuk beberapa jumlah kota"], "Kalau lebih banyak kota ditandai, apa yang membaik dan apa yang memburuk?", "pp"),
+  S("p-batas-2", "Berapa kota yang layak ditandai: putuskan", ["Pilih satu pemakai: orang yang belanja, pemilik warung, atau dinas", "Tulis alasanmu dalam 4 sampai 6 kalimat untuk soal 2c", "Ubah JUMLAH_DITANDAI di harga.py, lalu jalankan python test_harga.py"], "Berapa kota yang kamu tandai, untuk siapa, dan apa ruginya kalau peringatannya palsu?", "pp"),
+  S("p-tulis", "Tulis kesimpulanmu dan latih cerita 3 menit", ["Tulis kesimpulan di README.md dengan kalimatmu sendiri", "Jawab enam pertanyaan interview di panduan tanpa melihat jawabannya", "Rekam cerita 3 menit, lalu potong yang berputar-putar"], "Ceritakan proyek harga pangan dalam 3 menit, termasuk bagian yang kamu kerjakan sendiri.", "pp"),
+]},
+{ id: "tes", nama: "Tes dan interview", f: "tes",
+  kenapa: "Komunikasi diminta 71% iklan data scientist, dan 32 dari 34 iklannya ditulis dalam bahasa Inggris. Di tahap ini semua yang sudah dipelajari diuji dalam waktu terbatas.",
+  lulus: "kamu menyelesaikan satu simulasi penuh 60 menit tanpa membuka catatan.",
+  sesi: [
+  S("t-kasus3-1", "Kasus pesanan turun: pahami soalnya", ["Buka kasus_3.ipynb. Kerjakan di Excel, karena Excel diminta 72% iklan data analyst", "Tulis tiga dugaan penyebab sebelum membuka datanya"], "Apa saja tiga dugaanmu, dan data apa yang bisa membantahnya?"),
+  S("t-kasus3-2", "Kasus pesanan turun: cari penyebabnya", ["Buat pivot table per kota, per hari, dan per jenis pelanggan", "Coret dugaan yang tidak didukung data"], "Di bagian mana turunnya paling besar?"),
+  S("t-kasus3-3", "Kasus pesanan turun: sampaikan", ["Tulis kesimpulan, bukti, dan saran dalam satu halaman", "Presentasikan 3 menit sambil direkam", "Bandingkan dengan kuncinya"], "Apa penyebab utamanya, dalam satu kalimat?"),
+  S("t-kasus2-1", "Kasus pesanan curang: pahami dan bersihkan", ["Buka kasus_2.ipynb, baca soalnya sampai selesai", "Periksa data kosong, data ganda, dan kolom yang bocor"], "Apa kerugiannya kalau pesanan jujur dituduh curang?"),
+  S("t-kasus2-2", "Kasus pesanan curang: model sederhana dulu", ["Lanjutkan kasus_2.ipynb: buat model paling sederhana sebagai pembanding", "Pilih ukuran yang cocok untuk data tidak seimbang"], "Kenapa akurasi tidak cocok untuk kasus ini?"),
+  S("t-kasus2-3", "Kasus pesanan curang: perbaiki dan pilih batas", ["Lanjutkan kasus_2.ipynb: perbaiki modelnya satu langkah, lalu bandingkan dengan yang sederhana", "Pilih batas peluang dari biaya salah tuduh dan biaya lolos"], "Apakah model yang lebih rumit sepadan dengan tambahan nilainya?"),
+  S("t-kasus2-4", "Kasus pesanan curang: sampaikan", ["Tulis rekomendasi untuk orang yang bukan orang data", "Presentasikan 3 menit sambil direkam", "Bandingkan dengan kuncinya"], "Apa yang harus dilakukan perusahaan besok pagi?"),
+  online("t-online-3", 3, "bahasa Inggris", "Kata bahasa Inggris mana yang membuatmu ragu saat mengerjakan?"),
+  S("t-simulasi", "Simulasi interview penuh", ["Siapkan 60 menit, pakaian rapi, tanpa catatan", "Kerjakan simulasi penuh di Simulator interview sambil direkam", "Pakai 30 menit sesudahnya untuk mendengarkan rekamannya"], "Jawaban mana yang akan kamu perbaiki lebih dulu?", "sim", { dobel: true }),
+]},
+{ id: "dqlab", nama: "Video DQLab, satu video tiap minggu", f: "dqlab", jalur: "dqlab",
+  kenapa: "Ada 12 video, sesi 2 sampai 13, total 28 jam 5 menit. Satu video dan misinya pas untuk 3 jam, ditambah dua kali istirahat 10 menit. Batas menit di tiap bagian perkiraan, bisa meleset sekitar 5 menit.",
+  lulus: "semua misinya selesai dan kamu bisa menghubungkan tiap topik dengan proyekmu.",
+  sesi: [
+  ["2 jam 28 menit", "Preprocessing dan cleaning", ["Menit 0 sampai 65: data ganda dan data kosong", "Menit 65 sampai 115: ganti nama kolom, outlier, teori scaling", "Menit 115 sampai selesai: praktik Min Max Scaler dan OneHotEncoder", "Sisa waktu: ulangi praktiknya sendiri, lalu Misi 2"], "Kapan data kosong sebaiknya diisi, dan kapan dibuang?"],
+  ["2 jam 29 menit", "Visualisasi data dan EDA", ["Menit 0 sampai 70: statistik deskriptif, korelasi, memilih jenis grafik", "Menit 70 sampai 105: Telco Customer Churn, statistik inferensial, cleaning", "Menit 105 sampai selesai: kolom kategori dan kolom angka lawan churn", "Sisa waktu: Misi 3"], "Kapan memakai chi-square, dan kapan memakai t-test?", "Datanya sama dengan proyek churn-mu."],
+  ["2 jam 22 menit", "Regresi, bagian 1", ["Menit 0 sampai 60: jenis machine learning, regresi linear, OLS", "Menit 60 sampai 90: langkah membuat model, multikolinearitas, VIF", "Menit 90 sampai selesai: praktik di Colab, RMSE, R²", "Misi 4: regresi linear di HousingData.csv, hitung RMSE dan R²"], "Apa arti RMSE dan R², dan kenapa dua kolom yang mirip bisa mengacaukan koefisien?"],
+  ["2 jam 26 menit", "Regresi, bagian 2", ["Menit 0 sampai 65: ulang regresi dan VIF, lalu Pipeline", "Menit 65 sampai 120: bias dan varians, Ridge dan Lasso, MAE dan MAPE", "Menit 120 sampai selesai: gradient descent", "Misi 5: boxplot, transformasi log, Ridge, Gradient Boosting"], "Apa beda Ridge dan Lasso, dan apa hubungannya dengan overfitting?", "Pipeline juga dipakai di notebook churn-mu."],
+  ["2 jam 27 menit", "Klasifikasi, bagian 1", ["Menit 0 sampai 55: jenis klasifikasi dan SVM", "Menit 55 sampai 100: Decision Tree, Random Forest, GridSearchCV", "Menit 100 sampai selesai: confusion matrix, precision, recall, praktik", "Misi 6: klasifikasi penyakit tiroid dengan SVM, Decision Tree, dan Random Forest"], "Kenapa Random Forest biasanya lebih stabil daripada satu Decision Tree?", "Datanya Telco Churn lagi. SVM dan confusion matrix juga ada di skripsimu."],
+  ["2 jam 26 menit", "Klasifikasi, bagian 2", ["Menit 0 sampai 55: data tidak seimbang, biaya churn, SMOTE", "Menit 55 sampai 90: KNN dan Naive Bayes", "Menit 90 sampai selesai: praktik pipeline, ROC, AUC, batas keputusan", "Misi 7: downsampling dan SMOTE pada data tiroid"], "Kapan SMOTE membantu, dan kenapa di proyek churn-mu tidak?", "Bandingkan dengan proyek churn-mu: batas 30% di sana juga dihitung dari biaya."],
+  ["2 jam 26 menit", "Clustering", ["Menit 0 sampai 75: unsupervised learning, jenis clustering, demo K-Means dan DBSCAN", "Menit 75 sampai 115: elbow, hierarchical clustering", "Menit 115 sampai selesai: silhouette dan praktik", "Misi sesi ini: K-Means dengan k = 8 pada data harga rumah, lalu Decision Tree"], "Bagaimana memilih jumlah kelompok di K-Means?", "Clustering belum ada di proyekmu, jadi di sinilah kamu mempelajarinya."],
+  ["1 jam 54 menit", "Mengurangi jumlah kolom", ["Menit 0 sampai 55: teori, filter methods, forward dan backward selection", "Menit 55 sampai selesai: Elastic Net, lalu PCA langkah demi langkah", "Sisa waktu sekitar 1 jam: ulangi PCA di data iris, lalu Misi 9"], "Apa yang hilang dan apa yang didapat kalau 1.559 kolom diringkas dengan PCA?"],
+  ["2 jam 33 menit", "Neural network", ["Menit 0 sampai 55: AI, machine learning, deep learning, cara kerja neural network", "Menit 55 sampai 90: backpropagation dan jenis jaringan", "Menit 100 sampai selesai: ReLU, TensorFlow Playground, praktik Keras. Menit 90 sampai 100 hanya jeda", "Misi 10"], "Apa yang dikerjakan backpropagation setiap kali satu batch selesai?", "Loss, epoch, dan batch di sini sama artinya dengan yang ada di IndoBERT skripsimu."],
+  ["2 jam 18 menit", "Hyperparameter tuning", ["Menit 0 sampai 60: latihan neural network Iris, lalu konsep hyperparameter", "Menit 60 sampai 85: grid search, cross validation, random search", "Menit 100 sampai selesai: GridSearchCV lawan RandomizedSearchCV. Menit 85 sampai 100 hanya jeda", "Misi 11"], "Kapan random search lebih masuk akal daripada grid search?", "Skripsimu memakai GridSearchCV, sedangkan proyek churn memakai pencarian acak."],
+  ["2 jam 11 menit", "Deployment dengan Streamlit", ["Menit 0 sampai 40: Streamlit, aturan dashboard, environment", "Menit 40 sampai 85: praktik elemen Streamlit", "Menit 100 sampai selesai: aplikasi prediksi Iris. Menit 85 sampai 100 hanya jeda", "Misi 12: pilihan ganda tentang perintah menjalankan aplikasinya"], "Kenapa model disimpan ke file dulu, bukan dilatih ulang setiap kali aplikasi dibuka?", "app.py skripsimu juga memakai Streamlit."],
+  ["2 jam 5 menit", "Proyek akhir, bagian 1", ["Menit 0 sampai 50: CRISP-DM dan memahami masalah bisnis", "Menit 50 sampai 85: praktik cleaning, outlier, EDA", "Menit 100 sampai selesai: korelasi dan multikolinearitas. Menit 85 sampai 100 hanya jeda", "Misi 13: preprocessing, EDA, dan PCA pada data Heart Disease"], "Sebutkan enam tahap CRISP-DM dan contohnya di salah satu proyekmu."],
+  ].map(([panjang, j, l, p, kait], i) => S("q-" + (i + 2), `DQLab sesi ${i + 2}: ${j.charAt(0).toLowerCase() + j.slice(1)}`, [`Buka sesi ${i + 2}.mp4, panjangnya ${panjang}`, ...l], p, "", { kait })),
+}];
+const SKIL = [
+  ["Machine learning", "82%", "-", "Churn, credit scoring, DQLab sesi 4 sampai 11"],
+  ["Python", "79%", "-", "Semua proyek, tes pandas, dan Python dasar"],
+  ["Statistik", "77%", "-", "Skripsi, churn, latihan statistik, DQLab sesi 3"],
+  ["SQL", "74%", "48%", "Tahap 2, lalu 30 soal tes SQL"],
+  ["Komunikasi dan storytelling", "71%", "60%", "Cerita 1 menit di tiap proyek, latihan bicara Jumat dan Minggu"],
+  ["Excel", "-", "72%", "Skor Rina di credit scoring, kasus pesanan turun"],
+  ["Berpikir kritis", "-", "56%", "Tiga studi kasus, proyek harga pangan"],
+  ["Dashboard", "-", "54%", "Power BI di tahap 2"],
+];
+
+/* ---------- mesin jadwal ---------- */
+const BAWAAN = { malam: "19:30", sesi: 2, pagi: "08:30", sabtu: false, jedaDari: "", jedaSampai: "", warna: "jam" };
+const SEMUA = TAHAP.flatMap(t => t.sesi.map(s => Object.assign(s, { t, jalur: t.jalur || "utama", f: s.f || t.f })));
+const ID = Object.fromEntries(SEMUA.map(s => [s.id, s]));
+const dua = n => String(n).padStart(2, "0");
+const kunci = d => `${d.getFullYear()}-${dua(d.getMonth() + 1)}-${dua(d.getDate())}`;
+const dari = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d, 12); };
+const geser = (k, n) => { const d = dari(k); d.setDate(d.getDate() + n); return kunci(d); };
+const menit = j => { const [h, m] = j.split(":").map(Number); return h * 60 + m; };
+const jam = m => `${dua(Math.floor(m / 60) % 24)}.${dua(m % 60)}`;
+const lama = s => s.menit || (s.jalur === "dqlab" ? 200 : s.dobel ? 100 : 45);
+
+const LAMA = "0"; // selesai sebelum aplikasi ini ada, jadi tanpa tanggal
+const kapanSelesai = (st, s) => { const v = (st.selesai || {})[s.id]; return v === undefined ? (s.sudah ? LAMA : null) : v; };
+const terbuka = () => true;
+
+function pola(k, a) {
+  const h = dari(k).getDay(), malam = Array(+a.sesi).fill("utama");
+  if (h === 5) return [a.malam, ["ulang"]];
+  if (h === 6) return a.sabtu ? [a.malam, malam] : [a.pagi, ["dqlab"]];
+  if (h === 0) return [a.pagi, a.sabtu ? ["dqlab", "ulang"] : ["utama", "utama", "ulang"]];
+  return [a.malam, malam];
+}
+
+function susun(hariIni, st) {
+  const a = { ...BAWAAN, ...st.atur }, sumber = SEMUA.filter(s => terbuka(st, s));
+  const antre = { utama: [], dqlab: [] }, kapan = {}, hari = [];
+  // Yang selesai hari ini tetap di tempatnya, supaya urutan malam ini tidak berubah saat dicentang.
+  for (const s of sumber) { const v = kapanSelesai(st, s); if (!v || v === hariIni) antre[s.jalur].push(s); }
+  for (let i = 0; i < 730 && (i < 7 || antre.utama.length || antre.dqlab.length); i++) {
+    const k = geser(hariIni, i), jeda = k >= a.jedaDari && k <= a.jedaSampai, [mulai, urut] = jeda ? [a.malam, []] : pola(k, a), isi = [], tgl = +k.slice(8);
+    // Data resmi harga pangan bertanggal 15, dan rentang 12 sampai 18 selalu berisi tepat satu hari Minggu.
+    if (dari(k).getDay() === 0 && tgl > 11 && tgl < 19) isi.push({ id: "pasar-" + k.slice(0, 7), jalur: "pasar", mulai: menit(a.pagi) - 60, menit: 15 });
+    let t = menit(mulai);
+    for (let j = 0; j < urut.length; j++) {
+      const jalur = urut[j], berdua = urut[j + 1] === jalur;
+      let s = null;
+      if (jalur === "ulang") s = { id: "ulang-" + k, jalur, menit: 30 };
+      else {
+        const n = antre[jalur].findIndex(x => !x.dobel || berdua || a.sesi < 2);
+        if (n < 0) continue;
+        s = antre[jalur].splice(n, 1)[0];
+        if (!kapanSelesai(st, s)) kapan[s.id] = k;
+        if (s.dobel && berdua) j++;
+      }
+      isi.push({ id: s.id, jalur, mulai: t, menit: lama(s) });
+      t += lama(s) + 10;
+    }
+    if (i === 0) for (const jalur in antre) antre[jalur] = antre[jalur].filter(s => {
+      const v = kapanSelesai(st, s);
+      if (v) isi.push({ id: s.id, jalur, menit: lama(s) }); // dikerjakan di luar jadwal hari ini
+      return !v;
+    });
+    hari.push({ k, isi, jeda });
+  }
+  const tuntas = sumber.filter(s => kapanSelesai(st, s)).length;
+  return { hari, kapan, a, total: sumber.length, tuntas, akhir: Object.values(kapan).sort().pop() || null };
+}
+
+if (typeof document === "undefined") module.exports = { TAHAP, SEMUA, ID, SKIL, M, BAWAAN, susun, geser, dari, jam, menit, pola };
+else {
+/* ---------- penyimpanan ---------- */
+const $ = id => document.getElementById(id);
+const objek = v => v && typeof v === "object";
+const gabung = (x, y) => { const z = { ...x }; for (const k in y) z[k] = objek(y[k]) ? gabung(z[k] || {}, y[k]) : y[k]; return z; };
+const LOKAL = "belajar-v1";
+let dasar = {}, terkirim = {}, tunggu = {}, tampil = false;
+const muat = () => { try { const x = JSON.parse(localStorage.getItem(LOKAL)); if (x) { dasar = x.dasar || {}; tunggu = x.tunggu || {}; tampil = true; } } catch {} };
+muat();
+const keadaan = () => gabung(gabung(dasar, terkirim), tunggu);
+const simpanLokal = () => { try { localStorage.setItem(LOKAL, JSON.stringify({ dasar, tunggu: gabung(terkirim, tunggu) })); } catch { pesan("Browser ini menolak menyimpan. Centangmu hilang kalau halaman ditutup."); } };
+const pesan = t => { if ($("pesan").textContent !== t) $("pesan").textContent = t; };
+
+function ubah(potongan) { tunggu = gabung(tunggu, potongan); simpanLokal(); segarkan(); kirim(); }
+
+const kirim = () => {};
+// Tab lain di browser yang sama memakai catatan yang sama.
+addEventListener("storage", e => { if (e.key === LOKAL) { muat(); segarkan(); } });
+function terima() {
+  if (!location.hash.startsWith("#pindah=")) return;
+  try {
+    const x = JSON.parse(atob(decodeURIComponent(location.hash.slice(8)))), masuk = { selesai: {}, atur: {} };
+    const SAH = { malam: /^\d\d:\d\d$/, pagi: /^\d\d:\d\d$/, sesi: /^[12]$/, sabtu: /^(true|false)$/, jedaDari: /^(\d{4}-\d\d-\d\d)?$/, jedaSampai: /^(\d{4}-\d\d-\d\d)?$/, warna: /^(jam|terang|gelap)$/ };
+    for (const k in x.selesai) if ((ID[k] || /^(ulang|pasar)-[\d-]+$/.test(k)) && (x.selesai[k] === null || /^\d{4}-\d\d-\d\d$/.test(x.selesai[k]))) masuk.selesai[k] = x.selesai[k];
+    for (const k in SAH) if (x.atur && k in x.atur && SAH[k].test(String(x.atur[k]))) masuk.atur[k] = x.atur[k];
+    ubah(masuk); kabari("Centangmu sudah digabung di browser ini.");
+  } catch { kabari("Tautan pemindahnya tidak lengkap. Salin ulang dari perangkat asal."); }
+  history.replaceState(null, "", "#hari-ini");
+}
+function sambung() { navigator.storage?.persist?.(); mulai(); terima(); addEventListener("hashchange", terima); }
+
+/* ---------- alat bantu tampilan ---------- */
+const el = (tag, sifat, ...isi) => {
+  const n = document.createElement(tag);
+  for (const k in sifat) k in n ? n[k] = sifat[k] : n.setAttribute(k, sifat[k]);
+  n.append(...isi.flat().filter(x => x || x === 0)); return n;
+};
+const HARI = (k, o) => dari(k).toLocaleDateString("id-ID", o);
+const pendek = k => HARI(k, { day: "numeric", month: "short" });
+const hariPendek = k => `${HARI(k, { weekday: "long" })}, ${pendek(k)}`;
+const KATA = ["Nol", "Satu", "Dua", "Tiga", "Empat", "Lima"];
+let waktuKabar;
+function kabari(t) { $("pemberitahuan").textContent = t; clearTimeout(waktuKabar); waktuKabar = setTimeout(() => $("pemberitahuan").textContent = "", 4000); }
+function salin(tombol, teks, kabar) {
+  navigator.clipboard.writeText(teks).then(() => kabari(kabar)).catch(() => {
+    $("salinan")?.remove();
+    const kotak = el("textarea", { id: "salinan", readOnly: true, value: teks, "aria-label": "Teks untuk disalin" });
+    tombol.parentElement.after(kotak); kotak.focus(); kotak.select(); kabari("Belum tersalin otomatis. Tekan Ctrl+C.");
+  });
+}
+const tombolSalin = (label, teks, kabar) => { const b = el("button", { type: "button", textContent: label }); b.addEventListener("click", () => salin(b, teks(), kabar)); return b; };
+
+// Bulan sabit di Indonesia terlihat telentang selepas magrib, jadi sisi terangnya mengisi dari bawah.
+const fase = k => `<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="20" fill="var(--muka2)"/><path fill="var(--w)" d="M-20 0A20 20 0 0 0 20 0A20 ${Math.abs(1 - 2 * k) * 20} 0 0 ${k < .5 ? 1 : 0} -20 0Z"/></svg>`;
+
+const untukClaude = s => `Temani saya belajar: ${s.j} (${s.t.nama}).
+${s.m.length ? `Bahannya: ${s.m.map(m => M[m][0]).join(", ")}. ` : ""}Langkahnya: ${s.l.map((l, i) => `${i + 1}) ${l}`).join(". ")}.
+Jelaskan pelan-pelan dengan bahasa sederhana, satu bagian dulu, lalu beri saya satu pertanyaan sebelum lanjut. Pakai gambar kalau perlu saja. Di akhir, uji saya dengan pertanyaan ini dan jangan beri jawabannya dulu: ${s.p}`;
+
+const KODE = /((?:pip|python|streamlit) [\w .-]+\.(?:txt|py)|(?:[\w-]+\\)*[\w-]+\.(?:ipynb|py|csv|sql|xlsx|pbix|png|zip|md|html)|sesi \d+\.mp4|cd \/d|cek\(\)|[A-Z]+_[A-Z]+|last_\w+)/;
+const daftarLangkah = l => el("ol", { className: "langkah" }, l.map(t => el("li", {}, el("span", {}, t.split(KODE).map((x, i) => i % 2 ? el("code", { textContent: x }) : x)))));
+
+
+const tautan = m => M[m][1] ? el("a", { href: M[m][1], target: "_blank", rel: "noopener", textContent: M[m][0] }) : el("span", { className: "berkas", textContent: M[m][0] });
+
+
+const isiSesi = s => [
+  daftarLangkah(s.l),
+  s.kait && el("p", { textContent: s.kait }),
+  el("div", { className: "uji" }, el("p", { className: "redup", textContent: "Selesai kalau kamu bisa menjawab ini tanpa catatan:" }), el("p", { textContent: s.p })),
+  el("div", { className: "bahan" }, s.m.map(tautan),
+    tombolSalin("Salin pesan untuk Claude", () => untukClaude(s), "Tersalin. Tempel di chat Claude.")),
+];
+
+// Jumat mengulang delapan sesi terakhir (Senin sampai Kamis), Minggu empat sesi terakhir.
+const bahanUlang = (x, st) => SEMUA.filter(s => kapanSelesai(st, s)).sort((a, b) => kapanSelesai(st, b).localeCompare(kapanSelesai(st, a))).slice(0, dari(x.id.slice(6)).getDay() === 5 ? 8 : 4);
+
+function isiRutin(x, st) {
+  if (x.jalur === "pasar") return ["Catat harga pasar", [daftarLangkah(["Lihat harga bawang merah, bawang putih, telur, dan ayam per kg di pasar terdekat", "Tulis satu baris per bahan di catatan_pasar.csv. Contohnya ada di bagianku.ipynb, Bagian 3", "Pakai VS Code atau Notepad, karena Excel bisa mengubah bentuk tanggalnya"]),
+    el("div", { className: "bahan" }, tautan("pp"))]];
+  const simulator = kapanSelesai(st, ID["t-sql-a1"]);
+  return ["Ulang tanpa catatan, lalu latihan bicara", [
+    el("p", { textContent: "10 menit: jawab dengan suara keras. Kalau tersendat, klik pertanyaannya untuk membuka sesinya lagi." }),
+    el("ol", { className: "langkah" }, bahanUlang(x, st).map(s => el("li", {}, el("a", { href: "#" + s.id, textContent: s.p })))),
+    simulator ? el("p", {}, "20 menit: satu putaran di ", tautan("sim"), ".")
+      : el("p", {}, "20 menit: pilih tiga pertanyaan dari ", tautan("sidang"), ", rekam jawabanmu, lalu dengarkan."),
+  ]];
+}
+
+const singkat = t => t.nama.split(/[:,]/)[0];
+const warna = x => "w-" + (ID[x.id] ? ID[x.id].t.id : x.jalur);
+function kartu(x, st) {
+  const s = ID[x.id], [judul, isi] = s ? [s.j, isiSesi(s)] : isiRutin(x, st);
+  return el("li", { className: "sesi " + warna(x) },
+    el("details", {}, el("summary", {}, el("time", { className: "jam", textContent: x.mulai == null ? "Tambahan" : `${jam(x.mulai)}–${jam(x.mulai + x.menit)}` }), el("h3", { textContent: judul }), s && el("span", { className: "nama", textContent: singkat(s.t) })), el("div", { className: "isi" }, isi)),
+    el("label", { className: "centang" }, centang(x.id, { id: "c-" + x.id }), el("span")));
+}
+
+/* ---------- roadmap, dibuat sekali lalu hanya angkanya yang diperbarui ---------- */
+const baris = {}, blok = {};
+const centang = (id, sifat) => {
+  const c = el("input", { type: "checkbox", ...sifat });
+  c.addEventListener("change", () => { ubah({ selesai: { [id]: c.checked ? kunci(new Date()) : null } }); });
+  return c;
+};
+const barisSesi = s => {
+  const c = centang(s.id, { "aria-label": `Tandai selesai: ${s.j}` }), tgl = el("span");
+  baris[s.id] = { c, tgl };
+  return el("div", { className: "baris", id: s.id }, c, el("details", {}, el("summary", {}, el("b", { textContent: s.j }), tgl), el("div", { className: "isi" }, isiSesi(s))));
+};
+for (const t of TAHAP) {
+  const b = blok[t.id] = { bulan: el("div"), isi: el("i"), rentang: el("span"), jumlah: el("span", { className: "angka" }), kini: el("p", { className: "kini" }) };
+  const dalam = el("div", { className: "dalam" }, el("p", { textContent: t.kenapa }), el("p", { className: "redup", textContent: "Tahap ini selesai kalau " + t.lulus }));
+  if (t.sesi.some(s => s.g)) dalam.append(el("h4", { textContent: "Belajar proyeknya" }));
+  for (const s of t.sesi) { if (s.g) dalam.append(el("h4", { textContent: s.g })); dalam.append(barisSesi(s)); }
+  $("tahap").append(el("details", { className: "tahap w-" + t.id, id: "tahap-" + t.id }, el("summary", {}, b.bulan, el("div", {}, el("h3", { textContent: t.nama }), el("div", { className: "info" }, b.rentang, b.jumlah), el("div", { className: "batang", "aria-hidden": "true" }, b.isi), b.kini)), dalam));
+}
+for (const [nama, ds, da, di] of SKIL) $("skil").append(el("tr", {}, el("th", { scope: "row", textContent: nama }), el("td", { className: "angka", textContent: ds }), el("td", { className: "angka", textContent: da }), el("td", { className: "redup", textContent: di })));
+
+// Tautan pemindah membawa centang dan pengaturan di belakang tanda pagar, jadi tidak ikut terkirim ke server.
+const SITUS = "https://candraasmarul.github.io/belajar/";
+$("pindah").append(tombolSalin("Salin tautan pemindah", () => { const { selesai, atur } = keadaan(); return SITUS + "#pindah=" + btoa(JSON.stringify({ selesai, atur })); }, "Tersalin. Buka di browser tujuan."));
+
+const form = $("form");
+form.addEventListener("submit", e => e.preventDefault());
+form.addEventListener("change", e => { const n = e.target; if (n.checkValidity()) ubah({ atur: { [n.name]: n.type === "checkbox" ? n.checked : n.name === "sesi" ? +n.value : n.value } }); });
+
+/* ---------- menyegarkan ---------- */
+let hariTampil = "", sidik = "", fokus = null;
+function warnai() {
+  const w = { ...BAWAAN, ...keadaan().atur }.warna, j = new Date().getHours();
+  document.documentElement.dataset.warna = w === "jam" ? (j >= 6 && j < 17 ? "terang" : "gelap") : w;
+}
+warnai(); setInterval(warnai, 60000);
+function segarkan() {
+  const st = keadaan(), k0 = kunci(new Date()), baru = k0 + JSON.stringify(st);
+  if (!tampil || baru === sidik) return;
+  sidik = baru; hariTampil = k0; warnai();
+  const r = susun(k0, st);
+
+  $("hitung").textContent = `${r.tuntas} dari ${r.total} sesi selesai`;
+  $("ramal").textContent = r.akhir ? `Kalau ritmenya terjaga, bulannya penuh sekitar ${HARI(r.akhir, { day: "numeric", month: "long", year: "numeric" })}.` : "Bulannya penuh. Semua sesi selesai.";
+  $("bulan").setAttribute("aria-label", `Bulan terisi ${r.tuntas} dari ${r.total} sesi`);
+  terangi(r.tuntas / r.total);
+
+  // hari ini
+  const kini = r.hari[0], beres = x => ID[x.id] ? !!kapanSelesai(st, ID[x.id]) : !!(st.selesai || {})[x.id], sisa = kini.isi.filter(x => !beres(x));
+  $("tanggal").textContent = HARI(k0, { weekday: "long", day: "numeric", month: "long" });
+  const lanjut = r.hari.slice(1).find(h => h.isi.length);
+  $("ringkas").textContent = sisa.length
+    ? `${sisa.length < kini.isi.length ? "Tinggal " + KATA[sisa.length].toLowerCase() : KATA[sisa.length]} ${sisa.length === 1 && sisa[0].jalur === "dqlab" ? "video DQLab" : "sesi"}${sisa.length < kini.isi.length ? "" : " hari ini"}, ${jam(sisa[0].mulai)} sampai ${jam(sisa.at(-1).mulai + sisa.at(-1).menit)}.`
+    : `${kini.isi.length ? "Selesai untuk hari ini." : kini.jeda ? "Hari ini jeda." : "Hari ini libur."}${lanjut ? ` Berikutnya ${hariPendek(lanjut.k)}, pukul ${jam(lanjut.isi[0].mulai)}.` : ""}`;
+  const buka = sisa[0]?.id, pindah = buka !== fokus; fokus = buka; // hanya sesi berikutnya yang terbuka, sisanya satu baris
+  kini.isi.forEach((x, i) => {
+    const ok = beres(x), sidikKartu = [x.id, x.mulai, x.jalur === "ulang" && bahanUlang(x, st).map(s => s.id)].join();
+    let li = $("daftar").children[i];
+    if (li?.dataset.sidik !== sidikKartu) { // hanya kartu yang berubah yang dibuat ulang, supaya fokus tidak hilang
+      const baru = kartu(x, st); baru.dataset.sidik = sidikKartu; baru.firstChild.open = x.id === buka;
+      li ? li.replaceWith(baru) : $("daftar").append(baru); li = baru;
+    } else if (pindah) li.firstChild.open = x.id === buka;
+    li.classList.toggle("beres", ok);
+    li.querySelector("input").checked = ok;
+    li.querySelector(".centang span").textContent = ok ? "Selesai. Klik untuk membatalkan" : ID[x.id] ? "Bisa saya jawab, tandai selesai" : "Sudah, tandai selesai";
+  });
+  while ($("daftar").children.length > kini.isi.length) $("daftar").lastChild.remove();
+
+  // tujuh hari
+  $("hari").replaceChildren(...r.hari.slice(0, 7).map((h, i) => el("div", { className: "hari" + (i ? "" : " kini") + (h.isi.length ? "" : " kosong") },
+    el("h3", {}, HARI(h.k, { weekday: "long" }), el("span", { textContent: pendek(h.k) + (i ? "" : ", hari ini") })),
+    el("ul", {}, h.isi.length ? h.isi.map((x, n) => el("li", { className: warna(x) + (beres(x) ? " sudah" : "") }, el("time", { className: "jam", textContent: x.mulai == null ? "Ekstra" : jam(x.mulai) }),
+      ID[x.id] ? el("div", {}, el("a", { href: "#" + x.id, textContent: ID[x.id].j }), ID[h.isi[n - 1]?.id]?.t !== ID[x.id].t && el("small", { textContent: singkat(ID[x.id].t) })) : el("div", { textContent: x.jalur === "pasar" ? "Catat harga pasar, 15 menit" : "Ulang tanpa catatan, lalu latihan bicara" }))) : el("li", { className: "redup", style: "display:block" }, h.jeda ? "Jeda" : "Libur")))));
+
+  // roadmap
+  const tanggalnya = s => { const v = kapanSelesai(st, s); return v === LAMA ? null : v || r.kapan[s.id] || null; };
+  const sekarangT = TAHAP.find(t => !t.jalur && t.sesi.some(s => terbuka(st, s) && !kapanSelesai(st, s)));
+  for (const t of TAHAP) {
+    const b = blok[t.id], S1 = t.sesi.filter(s => terbuka(st, s)), n = S1.filter(s => kapanSelesai(st, s)).length, tg = S1.map(tanggalnya).filter(Boolean).sort();
+    b.bulan.innerHTML = fase(n / S1.length);
+    b.jumlah.textContent = `${n} dari ${S1.length} sesi`;
+    b.rentang.textContent = n === S1.length ? "Selesai" : `${pendek(tg[0])} sampai ${pendek(tg.at(-1))}`;
+    b.isi.style.width = `${n / S1.length * 100}%`;
+    const depan = S1.filter(s => r.kapan[s.id]).sort((x, y) => r.kapan[x.id].localeCompare(r.kapan[y.id]))[0];
+    b.kini.hidden = !depan || !(t === sekarangT || t.jalur);
+    b.kini.textContent = depan ? `Berikutnya: ${depan.j}` : "";
+  }
+  for (const s of SEMUA) {
+    const v = kapanSelesai(st, s), b = baris[s.id];
+    b.c.checked = !!v; b.tgl.textContent = v ? (v === LAMA ? "Sudah selesai" : "Selesai " + pendek(v)) : r.kapan[s.id] ? hariPendek(r.kapan[s.id]) : "";
+  }
+  form.jedaSampai.min = r.a.jedaDari;
+  for (const n of form.elements) if (n !== document.activeElement) n.type === "checkbox" ? n.checked = !!r.a[n.name] : n.value = r.a[n.name];
+}
+
+/* ---------- bulan ---------- */
+const PETA = "ssuu1177446666667777777889998889996886467589898466//////740zz133377766600qqqnnnnoooooooyy5533331vssuu117744666667777777888998889996786467666666468///978740zz133677766000qqnnnnnooooooyy55333311vvssuu11774466666777777788999889896798446655434333468858851z113367766600qqqnnnnooooooyy5533331130vvssuu117744666667777778889998987741yx1357344331xw036466633435667766000qqnnnnooooooyy553333113300vvssuu11774466666777777887995543zuqqqrv275773zsoorx235465554579986600qqqnnnnoooooyy55333311336600vvssuu117744666667777758744422xsrqrqssu242zwsolnnsvw2455542666889600qqnnnnoooooyy5533331133666600vvssuu1177446666677575z0wwzxwspppqqrqruywtutrqolnps03341xw4569++53wqqnnnjooooyy553333113366+96600vvssuu1177446666675zttywvwvvsrpppppqqsurquvronmlnsy0zzustx279+/740zsnnjooooyy553333113366++996600vvssuu117744668661urrx11vuuspnlghmstvvsrtvsnmompsxywxtttty235/7321zrjjoooyy553333113366++95996600vvssuu1177446861vtst043xtqqolfeehsyyvtsrqspnnmpsx0xxutuuxzzz5424321xrooyy553333113366++9955996600vvssuu11774441yvstx233zvrrokeffgqxuqrrqqqnoooosz322zx1yzzxuy02477334zyy553333113366++999555996600vvssuu117wrrtvsrtv2542211reedcfgijhjlospfhloot0344334000wvvy479942686553333113366++99995555996600vvssuu1rkjklnlpsu154351wjegdbddeijjjlokeghoty2442385122zxux4788557/+53333113366++9999955555996600vvssuljkklmmhjmr0553wmigfecbddejlhghhhgefkt3687458777532zz46556889+7333113366++999999555555996600vvsnjjlmnnljjlt11zrjfdeedefgefjkffgddgghlu477656657865753354324676422113366++99999995555555996600vnkkkjlmnmmnv1unllieZabdjiggjjhebbbbeihhmw2222466689+76742252246322323366++999999997755555599660pommjjmoprqu42qiimjdYZYbfeffghihdZbcchheekpx2003558996785237633753464666++999999988777555555996sqopoklotz3334ypkjkfbYZabbcdddgiidbbccfeeeffmuuuy23896687675762363135367++999999988877777555559woommollpz6874xoliifdabcffdedbccccbfcadefdddeimpqv001488/8798741353465487+9999999888877777765552mjlllqonu46853wlifhhhhhfihgedabffdcdaYgjgfeefgjmpqtwvz67865754435347877+89+9999988888/7777776681kiklkoqpt255130ohhghihfegegfddhhhfdbZaenmfdfgghloonptz34477644568544467//+98899888885///7777765uijikmlmpqy44232rhffedfffhgeecfheffcdddbikbcfghghjkklryz0y4755414875476589866998888555/////7775xljkhimlpttz35451qidehggggjiffgggfeedgfdcdkgddefefhijimuxvtz55663476789645466678885555599/////92ojlkhjnlmpu04555xlgdfhhhhiiggghhgddfggdacfnkfecbdghhigejlipy2465676689855546755555555999999///3pllmkjilhlpq0330ujeffgghjjhhgffggedcdffccgqztidccdefggeeifemw0465574259988656425655599997999997qnllmlmklhlnpu00vldehhjmmkhddggfgfedecfgggn17ymeefbZcgfhhkiinry33467215//97446437+88999997779991qpmlollllkkjlov01thijjlmmjhddeedcdeecadgiku33yngebbZchfhkjiptsy54467yw38876434346+9999999777774qnpooolnmrunggkqy41phjlmmkjhffghgddeebdghkt362yohbVXcegdehjksutv37510vv177666443554688999999777uomllklpsu2xmggjq13zqijlnlljgdfegjhedgdegjq2340upidXYdffedgimstsrv1xonpsx26620xy0334689998899993onnlkhhmuxyoigir032ysmnmmoniggjfgklgggddhil031xqngdaaccdeegiouuplkliehlry101xtoqtwz698888889999tnjjolfeiopojhin16401ytnjkpmedfhhgimjhddefeepz1zspgcbZbdehgfkrwwlhdeeeimnszz2zwonmpu157788887333lmkkolhfhljkhgkr484y20ukfhkkffeeghjlheffhgecgkv3xtibbbghhkigkt0rfcbccfkmmr03441yskklt27++++8777xljijljigihkifgp0643142tiffijhhecfhjmghklmjedcenvwunhhikknpnlkqsjcbbdceikow356+95xlfehu6+8888777skfhlmjiihfhggm04655672shhgjlhfachlrtnowyvpiffjnorvuqrrqsxzxriedabbdggihhjs156++5vjdcdn4+9888444qihlmjijjgghhjt6634441xplmovwtodfmt04zy23ysmimplkmptvy015/9zmhfaXZadgihffgkw7+//8vhedekx7/+++552niikjihjjkhjim1+81wstuqpty3333znmmv596863zutsppmlllpz4577+6skjgcabZdfhhfefgr6//+71lggflx6///+553ljljiigjmmjoqv7//4tnpqnot06457zzws2/+8/931yzvonmmlmpy68951ulmkifddchffeedeekx87+93ulkjq069+++557qkljjhfhmloyz27//5rklkmorv158+54578+99986530uqoppmorv1681qkjmiihfcdhiebdcadjx68+831voorz58799446rfggggfimmt1225+8zpjiikmqv07//+8+++97776894zurrtsruzyz360njhhgfghehhfaaedehjt4+78663tprz+////667yjefigglmmow577+9yrooppnpx46////++//68757630wtvvtw0334572qlgdfhfefhedbceedhgjx8544782z15+////3774qhhhginsoou039/90sppqrrqt03////////99425422012yx02699872vrnhfghfebZbdedddfffn0401676789+////32130ojgfimqnnpsw7/95zqpokkkqz4+///////+7210002230yz54687651z01xpijicZaddcdfhhhhjnvz256669/++///30141rmlkkllllnqv6/4vsrqqopot3898//9////951wvz22zvuw5667554245750mijdbcdefdhjfgjhimwxwx14+/////+30396womlkklmmmov192qjklqqppu6++8//758//674xwzzzywwy586467668654wjghdbceggeiifghefimnrrr09////+9456/71ulhhgjjjmrr284vmjjnnoqw6899//5225757533310yxwwz22258636530oghfbfgfgfghghgddehgfjnnv69+898869+975zmggghgimnr2640rlloqtwz49++9/9521357655641ywvtvxxz3675763ukehhfhgijjhfdfecfhgcbgklmv5898626698670lhhigffgmptz0ztnmqtwzz689/67+63014644431zwuststuz3699+6vmhddgijgjkiheccbafiedehhihmy5866z8567890pkkjfedflnptxzwtsustwwz18+5446314784243zxwursqqtz48972qiihddbefghhhifefdeihefijhifis1433u4337+4tnlljgeehmpw1585zxvsrwvuw540149879764234zwwvrtssuz5555vieijgcZcdedfikfgkjnmihhggikihmy554u31138xljiihkihjms035971zyvruwtu230357897874554zwsussuyz25533xkfhkgbbfiheegjhoxxvlhijgikjjikt565v331v1xkiijkliikosx04785221trtsrx31479978+8588740vtuvx0258+85yqlijkecfiigghjr032sjhiliillmmnq054s164sxxnkknmljjnoorw037741zsnqursy149/+76557/+8421zz112468+861ywrpsrkijhgimq02zvnhgiijlomoqrqy55s562pvulkkpnlmmnonmr056752zunnqorx237++544589+9755445334767660y1zyz0tqqkgnz10vspliigfjkomoqpp065s++6tuwmkkqpmmpqrpmqx57/961slnporw4645202798878778766577779985002341z01wsw452xtqokihikkoppsor465w//+0u0trsvvtpsutplow359+6yqkkmoqw7/++4y1679+78999989789+8++76249/+6768765653zusqmjlnmnpqqqov664z///5y1210013zvstrmov2344zspnmpsty6++85zx157//9+/+899659+67854589//8777875441wsnkjiiklmnpqpr07744++96344530011xqrsprsvxyzwpoqrrqt035531yyy028+989779++89866765587//+75466411xutojigfhjilqqu077766+++978866630yyyzxvtrqpuzxropqnnt22zyz00yxy15544558////97797544648+/74432zwxwtunkkjhilnopou3/+999////+8+65651z04540usqpx1yurqqqqs12vtwy130z1zy3469//+9+976986866569+64210ututstnkkijjlmmorw8/9+77++///+/87534355441wutx243zvttwurvxutxz34zyurv17+///879874467+654478653zvuspoqsnjihjjklnqt1++++88+++//88766469866650pnu264yvtrromprutuxxwutnlt39///+9877767757555665540wttqlknomiijlmnnqux289+888777/+8776677+99887wjijpxywuronkjklqppsqspmjip07+/87977557987854456432zuqmmmkmqpjhkllmnrw14899888333776556888769774shggglsttusmgdfhmnlknrmjkkpy6/+88968669+65653224433zqnkkonpvvnijjikmu2457799993336435556885330yvlfffgkpoqttldcfikolinrnjkoqx6+8589586488565322354561snllpqsutmijkijnw666767799377747545668852xqmgcdgehqtsurkfgfhkmmloooknrrz683048772177556754578/951smlprvumjhgihjpu122347779++++87535879765xnhfcegfjsxwuqnlkggjilmmlkjmpt3555225644575664553487+9761trqptoggghikowx033256666+++++667669+885zmhgeedflrvyvuqomljjkonlmnklqx305+7234279756445514638/9893zwsrkhhikpuz35577577666++88889+88++8852sjfgedglpuzvupmlpmkknnmnpprtw017+9679468776454311328/+9/9782yomljlw66676579+++668888889+9+/+99661oggdeiosuvqsnkjnmkjnpnnnsz111258989/8++8688733224358++/97+961zxsqz6557777++++++88866678//+9//887zpifhinvvuopmggjkjgkuomox6943677//999+998+/875230136+/+86676674wu13015778///+++86666669///9998762ypkklotxzupmhiiilgixvqt26536778//99+++979+973453676899+746788520441248999////+6666666988974256765xutspox2yolikhgllmw0uv36655469/+78+++8567555787++8889++87777679+755786666////6666666989+84456++842zvrotzyqnjihijqrz50059+943688+88779755437757999998889867889///76776556666//66666999978965548+73221xvw22urnklnnsz08637//84357788986998789//++/9+/9632443467////779/96666666666699999989764424973551z35552wroosusvx596+//874588669+78899+//+++989/733446656+///+9++/++6666666699999999/+78664589556446776664xw0ztt18+48/+76247566886687579985666+8334668757+///9+++//++6666669999999+++98755157765559857566555650y5//59/96434767999+886356654687+8422499746++9877++888++6666699999+++++66546143332349/++65557++9645+/8+6555627/9/+//7664566447987761z48+656977667+//8888+6666999++++++666779666644567889448+9++++879///8467638//+6972344456535654552336755566649988//8888866699++++++666679+868777775655226/++/+768/////779+++9753652225459+7533667520676668556+++88//8888866+++++++666677986577887789645767+++999+///////+778779766546888//876685772399878945588++88//888888++++++66667799554466558//97799+/+999+/////////+++958/7558+67+/94453666778+/99/8687788++88//88888+++++666677995542254459++98879/+688+/++////////+896354315516+8878624778+///9+/98++7788++88//8888++++66667799554422455467789/+9++6545416////+/+9/+/+48/98+758+79//8567789/989/9877++7788++88//888+++666677995544223456436559//+55556523368+++9+++888577698347969/+65656798545+76677++7788++88//88++6666779955442233544348769///74699965799//9669//+7783146358868/+334357767657666677++7788++88//8+66667799554422335523359+89++++9+/+878+////867+++/++/8665368679982342686797666666677++7788++88//6666779955442233552235669975679/++5578//+//+99/88/77967864787567642468766766666666677++7788++88/666779955442233552225587876568998767878+///+9799775576897559737+7636987864466666666677++7788++88667799554422335522255887757746976657+8779//9+87747878+//86+/+8+//8679877744466666666677++7788++8677995544223355222258887756414776667++867898+8786788998++77++99++++866677444466666666677++7788++779955442233552222588877766437789868/9767799967+75769+999669889957+8866777444466666666677++7788+799554422335522222888877666337778+7599++669//+9+855787734788878755588666774444666666666677++778899554422335522222888877766333777857789/+549///99844675423798+866555888667774444666666666677++7789554422335522222888887766633777755779+//9799+95563212112579888665555886667744444666666666677++775544223355222222888877766333777555799+//9+/+8752554530115798886665558886677744446666666666677++7", ABJAD = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const kanvas = $("bulan"), kuas = kanvas.getContext("2d");
+let titik = [], sekarang = 0, tujuan = 0, gerak = 0, sisi = 0;
+function sebar() {
+  const css = kanvas.clientWidth, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (!css || css * dpr === sisi) return;
+  sisi = kanvas.width = kanvas.height = css * dpr;
+  const N = Math.round(css * css / 11), putar = Math.PI * (3 - Math.sqrt(5)); titik = [];
+  for (let i = 0; i < N; i++) { // titik berjarak sama di permukaan bola, jadi merapat ke tepi seperti bola sungguhan
+    const z = 1 - (i + .5) / N, r = Math.sqrt(1 - z * z), x = r * Math.cos(i * putar), y = r * Math.sin(i * putar);
+    const kol = Math.min(95, (y + 1) * 48 | 0), bar = Math.min(95, (1 - x) * 48 | 0); // utara bulan menghadap ke kanan layar
+    titik.push([x, y, z, ABJAD.indexOf(PETA[bar * 96 + kol]) / 63]);
+  }
+  gambar(sekarang);
+}
+function gambar(k) {
+  const R = sisi / 2, besar = sisi / kanvas.clientWidth, f = Math.acos(2 * (.03 + .97 * k) - 1), ly = Math.sin(f), lz = Math.cos(f); // mulai dari 3%, supaya sabit pertama kelihatan
+  kuas.clearRect(0, 0, sisi, sisi);
+  const terang = new Path2D(), gelap = new Path2D();
+  for (const [x, y, z, a] of titik) {
+    const c = y * ly + z * lz, b = c > 0 ? Math.max(0, a - .12) * 2 * c / (c + z + .001) : 0;
+    const q = b > .03 ? Math.max(Math.min(.8, b), (.4 + 1.4 * Math.min(1.5, b)) * Math.sqrt(z + .05)) : (.34 + .5 * a) * Math.sqrt(z + .05), px = R + x * R * .985, py = R + y * R * .985, j = q * besar;
+    const p = b > .03 ? terang : gelap; p.moveTo(px + j, py); p.arc(px, py, j, 0, 7);
+  }
+  kuas.fillStyle = "#4a5680"; kuas.fill(gelap); kuas.fillStyle = "#f3ead0"; kuas.fill(terang);
+}
+function terangi(k) {
+  if (k === tujuan) return;
+  const dariK = sekarang, t0 = performance.now(); tujuan = k; cancelAnimationFrame(gerak);
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) { sekarang = k; return gambar(k); }
+  const langkah = t => { const u = Math.min(1, Math.max(0, (t - t0) / 1100)); sekarang = dariK + (k - dariK) * (1 - (1 - u) ** 3); gambar(sekarang); if (u < 1) gerak = requestAnimationFrame(langkah); };
+  gerak = requestAnimationFrame(langkah);
+}
+new ResizeObserver(sebar).observe(kanvas); sebar();
+
+function mulai() { tampil = true; const pertama = !hariTampil; segarkan(); if (pertama) tuju(); }
+const BAGIAN = ["hari-ini", "minggu", "roadmap", "atur"];
+function tuju(e) {
+  const h = location.hash.slice(1), s = ID[h], b = s ? "roadmap" : BAGIAN.includes(h) ? h : "hari-ini";
+  document.body.dataset.bagian = b;
+  for (const id of BAGIAN) $(id).hidden = id !== b;
+  for (const a of document.querySelectorAll("nav a")) a.hash === "#" + b ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  if (!s) { scrollTo(0, 0); if (e) $(b).querySelector("h1,h2").focus({ preventScroll: true }); return; }
+  const n = $(h);
+  n.closest("details.tahap").open = true; n.querySelector("details").open = true;
+  n.scrollIntoView({ block: "start" }); n.querySelector("summary").focus({ preventScroll: true });
+}
+addEventListener("hashchange", tuju);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && tampil && kunci(new Date()) !== hariTampil) segarkan(); });
+tuju();
+if (tampil) mulai();
+sambung();
+}
+}</script>
+</body>
+</html>
