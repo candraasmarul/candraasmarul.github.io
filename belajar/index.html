@@ -268,7 +268,8 @@ const M = {
   ic: ["Latihan interview churn"],
   pk: ["Panduan credit scoring"],
   pp: ["Panduan harga pangan"],
-  aplikasi: ["Pratinjau aplikasi"],
+  aplikasi: ["Aplikasi cek harga", "https://candraasmarul.github.io/cek-harga-pangan/"],
+  aksi: ["Tab Actions", "https://github.com/candraasmarul/cek-harga-pangan/actions"],
   ik: ["Latihan interview credit scoring"],
   sim: ["Simulator interview"],
 };
@@ -397,7 +398,7 @@ const TAHAP = [
   kenapa: "Kesimpulannya kamu yang cari dan tulis. Bagian buatanmu sendiri paling mudah kamu pertahankan saat interview.",
   lulus: "kamu bisa menjelaskan proyek ini 3 menit dengan temuan yang kamu cari sendiri.",
   sesi: [
-  S("p-kenal", "Coba aplikasinya, lalu baca panduan", ["Di pratinjau aplikasi, ketik harga bahan yang baru kamu lihat di pasar", "Baca panduan satu halaman, terutama tabel lima istilahnya", "Jalankan analisis.ipynb dari atas sampai bawah"], "Tandanya hanya benar 45 dari 100 kali. Jadi apa gunanya?", "pp aplikasi"),
+  S("p-kenal", "Coba aplikasinya, lalu baca panduan", ["Di aplikasi cek harga, ketik harga bahan yang baru kamu lihat di pasar", "Baca panduan satu halaman, terutama tabel lima istilahnya", "Jalankan analisis.ipynb dari atas sampai bawah"], "Tandanya hanya benar 45 dari 100 kali. Jadi apa gunanya?", "pp aplikasi"),
   S("p-lonjak-1", "Bahan dan kota yang paling sering melonjak: hitung", ["Buka bagianku.ipynb, kerjakan 1a sampai 1c", "Ganti setiap ... dengan kodemu, lalu jalankan cek() di bawahnya", "Pakai hanya kota yang punya 60 bulan data atau lebih"], "Kenapa kota yang datanya sedikit gampang terlihat paling parah?", "pp"),
   S("p-lonjak-2", "Bahan dan kota yang paling sering melonjak: simpulkan", ["Kerjakan 1d dan 1e di bagianku.ipynb. Tebak dulu hasilnya sebelum menghitung", "Bandingkan 10 kota teratas dan terbawah, perhatikan pulaunya", "Tulis kesimpulanmu dalam 3 sampai 5 kalimat"], "Pola apa yang terlihat, dan bagian mana yang masih dugaan?", "pp"),
   S("p-batas-1", "Berapa kota yang layak ditandai: hitung", ["Kerjakan 2a dan 2b di bagianku.ipynb", "Bandingkan persen tepat dan persen tertangkap untuk beberapa jumlah kota"], "Kalau lebih banyak kota ditandai, apa yang membaik dan apa yang memburuk?", "pp"),
@@ -585,8 +586,10 @@ const isiSesi = s => [
 const bahanUlang = (x, st) => SEMUA.filter(s => kapanSelesai(st, s)).sort((a, b) => kapanSelesai(st, b).localeCompare(kapanSelesai(st, a))).slice(0, dari(x.id.slice(6)).getDay() === 5 ? 8 : 4);
 
 function isiRutin(x, st) {
-  if (x.jalur === "pasar") return ["Catat harga pasar", [daftarLangkah(["Lihat harga bawang merah, bawang putih, telur, dan ayam per kg di pasar terdekat", "Tulis satu baris per bahan di catatan_pasar.csv. Contohnya ada di bagianku.ipynb, Bagian 3", "Pakai VS Code atau Notepad, karena Excel bisa mengubah bentuk tanggalnya"]),
-    el("div", { className: "bahan" }, tautan("pp"))]];
+  const jan = x.id === "pasar-2027-01";
+  if (x.jalur === "pasar") return ["Catat harga pasar", [daftarLangkah(["Lihat harga bawang merah, bawang putih, telur, dan ayam per kg di pasar terdekat", "Tulis satu baris per bahan di catatan_pasar.csv. Contohnya ada di bagianku.ipynb, Bagian 3", "Pakai VS Code atau Notepad, karena Excel bisa mengubah bentuk tanggalnya",
+      ...(jan ? ["Khusus Januari, paling lambat tanggal 31: buka Tab Actions, pilih “Perbarui dan terbitkan”, lalu tekan “Run workflow”. Ini menyimpan peringatan untuk Februari"] : [])]),
+    el("div", { className: "bahan" }, tautan("pp"), jan && tautan("aksi"))]];
   const simulator = kapanSelesai(st, ID["t-sql-a1"]);
   return ["Ulang tanpa catatan, lalu latihan bicara", [
     el("p", { textContent: "10 menit: jawab dengan suara keras. Kalau tersendat, klik pertanyaannya untuk membuka sesinya lagi." }),
