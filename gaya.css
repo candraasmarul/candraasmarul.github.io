@@ -68,6 +68,7 @@ h1{font-weight:600;font-size:clamp(1.35rem,1.1rem + .7vw,1.75rem);line-height:1.
 .ajakan{right:var(--tepi);display:flex;align-items:center;gap:clamp(16px,2vw,32px)}
 .petunjuk{max-width:13.5rem;font-size:.9375rem;line-height:1.45;color:var(--abu);text-align:right;text-wrap:balance}
 .jari{display:none}
+.animasi{pointer-events:auto;min-height:44px;padding:0;border:0;background:#000;box-shadow:0 0 12px 10px #000;font-weight:600;text-align:right;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 @media (hover:none){.jari{display:inline}.tetikus{display:none}}
 html:not(.hidup) .petunjuk{display:none}
 @media (orientation:portrait){
@@ -81,6 +82,7 @@ html:not(.hidup) .petunjuk{display:none}
   .b1{font-size:calc(var(--lebar)/3.184)}
   .judul .b2{font-size:calc(var(--lebar)/2.664);margin-left:-.033em}
   .identitas{right:var(--tepi);bottom:calc(var(--bawah) - 104px);max-width:none}
+  .animasi{text-align:left}
   .ajakan{left:var(--tepi);justify-content:space-between}
   .petunjuk{text-align:left;order:1}
 }
@@ -280,6 +282,6 @@ html:has(.penuh){overflow:hidden}
   .kamus dd{font-size:min(1.25rem,4.9vw)}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .roda>span,.utama span{transition:none}
+  html:not(.bergerak){scroll-behavior:auto}
+  html:not(.bergerak) :is(.roda>span,.utama span){transition:none}
 }

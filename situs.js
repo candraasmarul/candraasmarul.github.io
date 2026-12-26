@@ -1,8 +1,9 @@
 const angka = new Intl.NumberFormat('id-ID');
 const persen = n => (n * 100).toLocaleString('id-ID', {maximumFractionDigits: 1}) + '%';
 const juta = n => '$' + n.toLocaleString('id-ID', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' juta';
-const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const akar = document.documentElement, satu = (s, el = document) => el.querySelector(s), semua = (s, el = document) => [...el.querySelectorAll(s)];
+const akar = document.documentElement, dikurangi = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tenang = dikurangi && !akar.classList.contains('bergerak');
+const satu = (s, el = document) => el.querySelector(s), semua = (s, el = document) => [...el.querySelectorAll(s)];
 const jepit = (n, a, b) => Math.min(Math.max(n, a), b);
 const landai = t => t * t * (3 - 2 * t);                               // mulai pelan, berhenti pelan
 const tahap = (n, a, b) => landai(jepit((n - a) / (b - a), 0, 1));     // 0 sebelum a, 1 sesudah b
@@ -649,6 +650,20 @@ addEventListener('hashchange', rute);
 tandai(0);
 pasang();
 rute();
+
+/* ---------- Tombol animasi: hanya ada kalau perangkatnya meminta gerakan dikurangi ---------- */
+
+if (dikurangi) {
+  const tombol = Object.assign(document.createElement('button'), {type: 'button', className: 'animasi', textContent: tenang ? 'Nyalakan animasi' : 'Matikan animasi'});
+  tombol.addEventListener('click', () => {
+    try {
+      if (tenang) localStorage.animasi = 1;
+      else localStorage.removeItem('animasi');
+    } catch { return; }   // penyimpanan diblokir: tetap diam
+    location.replace(location.pathname + location.search);   // mulai lagi dari awal, supaya pembukanya ikut terlihat
+  });
+  satu('.petunjuk').replaceWith(tombol);
+}
 
 /* ---------- Kontak ---------- */
 

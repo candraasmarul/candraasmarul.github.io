@@ -19,9 +19,13 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3Ccircle cx='16' cy='16' r='13' fill='%231b2130'/%3E%3Cpath d='M16 3a13 13 0 0 0 0 26c5-3 8-8 8-13s-3-10-8-13z' fill='%23e6e8ec'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Candra Asmarul Fitra","url":"https://candraasmarul.github.io/","image":"https://candraasmarul.github.io/foto/bagikan.jpg","description":"Mahasiswa Teknik Informatika yang mendalami data science","sameAs":["https://www.linkedin.com/in/candra-asmarul-fitra-44509740b/","https://github.com/candraasmarul","https://www.instagram.com/candra.af/"]}</script>
-<script>if (!location.hash && !scrollY && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.classList.add('mulai')</script>
+<script>{   // Perangkat yang meminta gerakan dikurangi (di Android: "Hapus animasi") mendapat versi diam, kecuali pengunjungnya menekan "Nyalakan animasi"
+  const kelas = document.documentElement.classList;
+  try { if (localStorage.animasi) kelas.add('bergerak') } catch {}
+  if (!location.hash && !scrollY && (kelas.contains('bergerak') || !matchMedia('(prefers-reduced-motion:reduce)').matches)) kelas.add('mulai');
+}</script>
 <link rel="preload" href="huruf/gantari.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="gaya.css?v=8">
+<link rel="stylesheet" href="gaya.css?v=9">
 </head>
 <body>
 <a class="lompat" href="#portofolio">Langsung ke portofolio</a>
@@ -328,6 +332,6 @@
 <script src="titik-data.js?v=3" defer></script>
 <script src="data.js?v=4" defer></script>
 <script src="langit.js?v=3" defer></script>
-<script src="situs.js?v=7" defer></script>
+<script src="situs.js?v=8" defer></script>
 </body>
 </html>

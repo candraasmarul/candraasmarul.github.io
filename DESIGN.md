@@ -65,3 +65,5 @@ Hitam dan merah tetap bisa dibedakan oleh pengunjung yang buta warna, dan setiap
 ## Huruf
 
 [Gantari](https://github.com/Lafontype/Gantari), lisensi OFL 1.1, ditanam di `huruf/`. Hurufnya buatan perancang Indonesia, dan huruf O-nya hampir bulat penuh sehingga bisa diganti dengan bulan.
+
+Perangkat yang meminta gerakan dikurangi (di Android: "Hapus animasi") mendapat versi diam, dengan tombol "Nyalakan animasi" di pembuka. Pilihannya diingat di peramban itu.
