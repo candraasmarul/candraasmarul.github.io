@@ -1,8 +1,9 @@
-"""Ubah data empat proyek menjadi data.js: titik di grafik dan hasil tiap ambang.
+"""Ubah data lima proyek menjadi data.js: titik di grafik dan hasil tiap ambang.
 
 Jalankan: python alat/siapkan_data.py <folder data>
 Folder data berisi: uji_luar_indobert.csv, skor_risiko_pelanggan_uji.csv, Telco-Customer-Churn.csv,
-oot.csv (skor, gagal_bayar, uang_bersih, loan_amnt pinjaman 2015), data_dashboard.csv.
+oot.csv (skor, gagal_bayar, uang_bersih, loan_amnt pinjaman 2015), data_dashboard.csv,
+cek-harga-pangan/ (salinan repo cek-harga-pangan: harga.py dan data/harga.csv.gz).
 """
 import json
 import sys
@@ -86,6 +87,26 @@ pekan = o.groupby(nomor).agg(n=('telat', 'size'), telat=('telat', 'sum'))
 assert pekan.loc[46].tolist() == [2915, 503]
 hasil['penjualan'] = {**titik(nomor, o['telat'], 0, 87, 87, 50),
                       'pekan': [[int(a), int(b)] for a, b in pekan.reindex(range(87), fill_value=0).to_numpy()]}
+
+# 5. Harga pangan: bawang merah, 21 bulan uji mundur, 1 titik = satu kota di satu bulan.
+# Sumbu = urutan kota di bulan itu, paling kanan yang harganya paling jauh di bawah harga biasa.
+sys.path.insert(0, str(DATA / 'cek-harga-pangan'))
+import harga as pangan
+g = pd.read_csv(DATA / 'cek-harga-pangan' / 'data' / 'harga.csv.gz')
+g['bulan'] = pd.PeriodIndex(g['bulan'], freq='M')
+u = pangan.uji_mundur(pangan.tabel(g, 'bawang merah'))
+urutan = u.groupby('bulan')['posisi'].rank(method='first').astype(int)
+KOTA = int(urutan.max())
+
+
+def tandai(n):
+    ya = urutan <= n
+    return [int(ya.sum()), int(u.loc[ya, 'naik'].sum())]
+
+
+assert (len(u), u['bulan'].nunique(), KOTA, tandai(20)) == (2231, 21, 111, [420, 191])
+assert round(u.groupby('bulan')['naik'].mean().mean(), 2) == 0.27
+hasil['harga'] = {**titik(KOTA - urutan, u['naik'], 0, KOTA, KOTA), 'tanda': [tandai(n) for n in range(KOTA + 1)]}
 
 x = np.arange(370) + 400
 assert titik(x, x < 0, 400, 770, 370)['hitam'] == list(range(370))   # tiap skor masuk selnya sendiri

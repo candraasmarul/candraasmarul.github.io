@@ -193,7 +193,7 @@ function ke(i, behavior = 'smooth') {
   else kartu[i].scrollIntoView({block: 'center', behavior});
 }
 
-const cukup = matchMedia('(min-height:480px)');
+const cukup = matchMedia('(min-height:540px)');
 function pasang() {
   akar.classList.toggle('edar', cukup.matches && !tenang && !!langit);
   if (!akar.classList.contains('edar')) gambarKartu.forEach(g => g.removeAttribute('style'));
@@ -341,6 +341,10 @@ const HASIL = {
     const [benar, lolos, tuduh] = d.ambang[v];
     return {benar, lolos, tuduh};
   }},
+  harga: {min: -80, maks: -1, sisi: true, sel: 111, isi: (d, v) => {   // garisnya negatif, karena kota yang ditandai dihitung dari kanan
+    const [tanda, benar] = d.tanda[-v];
+    return {kota: -v, benar, tanda, tepat: Math.round(benar / tanda * 100) + '%'};
+  }},
   churn: {min: 2, maks: 85, sisi: true, isi: (d, v) => {
     const [hubungi, kena, uang] = d.ambang[v];
     return {batas: v + '%', hubungi, kena, uang: (uang < 0 ? '-$' : '$') + angka.format(Math.abs(uang))};
@@ -382,7 +386,7 @@ function siapkanBagan(kanvas, data, aturan, pilihan) {
   const nomor = [];
   urut.forEach(([, i], j) => { nomor[i] = j; });
   const c = kanvas.getContext('2d'), {sel = 1000, sisi} = aturan;
-  let w, h, d, letak = [], jariCakram, bercampur = 1;
+  let w, h, d, letak = [], jariCakram, bercampur = 1, tegak = 1;
 
   function ukur() {
     const k = Math.min(devicePixelRatio || 1, 2);
@@ -411,8 +415,9 @@ function siapkanBagan(kanvas, data, aturan, pilihan) {
     });
   }
 
-  function gambar(t = bercampur) {
-    bercampur = t;
+  /* t: 0 tercampur, 1 semua titik sudah di kolomnya. g: 0 garisnya belum ada, 1 garisnya setinggi grafik. */
+  function gambar(t = bercampur, g = tegak) {
+    [bercampur, tegak] = [t, g];
     if (!w) return;
     const garis = pilihan(), besar = d * .43, awal = jariCakram * Math.sqrt(Math.PI / N) * .43, dekat = (garis * (sel - 1) + .5) / sel;
     c.clearRect(0, 0, w, h);
@@ -421,12 +426,12 @@ function siapkanBagan(kanvas, data, aturan, pilihan) {
         const [x0, y0, x1, y1] = letak[i], kena = t < 1 || (sisi ? x1 / w >= garis : Math.abs(x1 / w - dekat) < .5 / sel);
         if (kena !== terpilih) return;
         const u = landai(jepit(t * 1.9 - x1 / w * .9, 0, 1)), j = campur(awal, besar, u);
-        c.globalAlpha = kena ? 1 : m ? .55 : .3;
+        c.globalAlpha = kena ? 1 : campur(1, m ? .55 : .3, g);
         c.drawImage(bola[m], campur(x0, x1, u) - j, campur(y0, y1, u) - Math.sin(Math.PI * u) * h * .12 - j, 2 * j, 2 * j);
       });
     }
     c.globalAlpha = 1;
-    if (t >= 1 && sisi) c.fillRect(garis * w - 1, 12, 2, h);
+    if (t >= 1 && sisi) c.fillRect(garis * w - 1, campur(h, 12, g), 2, h);
   }
   new ResizeObserver(() => { if (kanvas.clientWidth) { ukur(); gambar(); } }).observe(kanvas);
   return gambar;
@@ -467,34 +472,117 @@ karya.forEach((el, nomor) => {
   document.fonts.ready.then(tulis);   // lebar angkanya baru pasti setelah hurufnya dimuat
 });
 
-/* Tiga kursor, masing-masing bernama alat yang dipakai di karya itu, membangun judul, grafik, dan hasilnya */
-function bangun(el, berlaku) {
-  const alat = el.dataset.alat.split(','), dasar = el.getBoundingClientRect();
-  const sasaran = [satu('.kata', el), satu('canvas, .papan', el), satu('.hasil', el)];
-  [[0, 520], [180, 1000], [420, 620]].forEach(([tunda, lama], i) => {
-    const t = sasaran[i];
-    if (!t) return;
-    const k = t.getBoundingClientRect(), x = k.left - dasar.left - 8, y = k.top - dasar.top - 6, w = k.width + 16, h = Math.min(k.height, layar.clientHeight - k.top) + 12;
-    const kotak = Object.assign(document.createElement('div'), {className: 'seleksi'}), tangan = Object.assign(document.createElement('div'), {className: 'penunjuk'});
-    tangan.innerHTML = `<svg viewBox="0 0 20 22"><path d="M2 1l15 8.2-6.6 1.7L7 17z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><span>${alat[i]}</span>`;
-    Object.assign(kotak.style, {left: x + 'px', top: y + 'px'});
-    el.append(kotak, tangan);
-    const datang = 260, pergi = 340, total = tunda + datang + lama + pergi, dari = [[-.1, .7], [1.05, .9], [.8, 1.1]][i], ke_ = [[.3, -.2], [1.1, .4], [1.08, -.1]][i];
-    const titik = ([a, b]) => `translate(${a * dasar.width}px,${b * layar.clientHeight}px)`, sudut = `translate(${x}px,${y}px)`, ujung = `translate(${x + w}px,${y + h}px)`;
-    tangan.animate([
-      {transform: titik(dari), opacity: 1, easing: 'cubic-bezier(.3,.7,.3,1)'},
-      {transform: sudut, opacity: 1, offset: datang / (total - tunda), easing: 'cubic-bezier(.4,0,.2,1)'},
-      {transform: ujung, opacity: 1, offset: (datang + lama) / (total - tunda), easing: 'cubic-bezier(.6,0,.9,.6)'},
-      {transform: titik(ke_), opacity: 0},
-    ], {duration: total - tunda, delay: tunda, fill: 'both'}).onfinish = () => { tangan.remove(); kotak.remove(); };
-    kotak.animate([
-      {width: 0, height: 0, opacity: 0}, {width: 0, height: 0, opacity: 1, offset: datang / (total - tunda), easing: 'cubic-bezier(.4,0,.2,1)'},
-      {width: w + 'px', height: h + 'px', opacity: 1, offset: (datang + lama) / (total - tunda)}, {width: w + 'px', height: h + 'px', opacity: 0},
-    ], {duration: total - tunda, delay: tunda, fill: 'both'});
-    if (i === 2) t.animate({clipPath: ['inset(0 100% 100% 0)', 'inset(0 -20px -20px 0)']}, {duration: lama, delay: tunda + datang, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards'});
-  });
-  if (bagan[el.id]) setTimeout(() => gerak(1150, t => bagan[el.id](t), berlaku, t => t), 440);
+/* ---------- Kursor yang membangun halaman karya ----------
+   Satu jam untuk semuanya. Tiap kursor benar-benar memegang yang ia kerjakan: ukuran judul, titik yang jatuh, dan kalimat yang
+   tersibak dihitung dari letak kursornya. Alat bekerja lebih dulu (merah), lalu Candra (hitam) menarik garis batasnya. */
+const halus = t => t ** 3 * (10 - 15 * t + 6 * t * t);   // seperti gerakan tangan: percepatannya juga mulai dan berakhir dari nol
+const lengkung = ([ax, ay], [bx, by], c, t) => {           // dari a ke b, membusur sebesar c kali jaraknya
+  const p = 2 * t * (1 - t), q = (1 - t) ** 2;
+  return [q * ax + p * ((ax + bx) / 2 + (ay - by) * c) + t * t * bx, q * ay + p * ((ay + by) / 2 + (bx - ax) * c) + t * t * by];
+};
+let pertama = true, beresi = () => {};
+
+function bangun(el) {
+  const laju = pertama ? 1 : 1.25, dasar = el.getBoundingClientRect(), L = dasar.width, T = layar.clientHeight;
+  const alat = el.dataset.alat.split(','), langkah = [], dipegang = new Set(), dipasang = [];
+  pertama = false;
+  const tempatnya = t => { const k = t.getBoundingClientRect(), x = k.left - dasar.left, y = k.top - dasar.top; return {x, y, w: k.width, h: k.height, kanan: x + k.width, bawah: y + k.height}; };
+  const tambah = kelas => { const d = Object.assign(document.createElement('div'), {className: kelas}); dipasang.push(d); el.append(d); return d; };
+
+  /* waktu: [berangkat, memegang, melepas]. letak(u) adalah tempat kursor selama memegang, u dari 0 sampai 1. */
+  function kursor(nama, [berangkat, pegang, lepas], dari, letak, pergi, saya = false) {
+    const k = tambah('penunjuk' + (saya ? ' saya' : ''));
+    k.innerHTML = `<svg viewBox="0 0 20 22"><path d="M2 1l15 8.2-6.6 1.7L7 17z" fill="currentColor" stroke="#e6e8ec" stroke-width="2" paint-order="stroke" stroke-linejoin="round"/></svg><span>${nama}</span>`;
+    const label = satu('span', k), lebar = label.offsetWidth, awal = letak(0), akhir = letak(1);
+    const di = ms => ms < pegang ? lengkung([dari[0] * L, dari[1] * T], awal, .16, 1 - (1 - jepit((ms - berangkat) / (pegang - berangkat), 0, 1)) ** 3)
+      : ms < lepas ? letak((ms - pegang) / (lepas - pegang))
+      : lengkung(akhir, [akhir[0] + pergi[0], akhir[1] + pergi[1]], -.2, tahap(ms, lepas + 40, lepas + 460));
+    langkah.push(ms => {
+      const [x, y] = di(ms), miring = jepit((x - di(ms - 60)[0]) * .13, -15, 15);   // condong ke arah geraknya
+      const tekan = 1 - .15 * (tahap(ms, pegang - 90, pegang + 30) - tahap(ms, lepas, lepas + 160));
+      k.style.transform = `translate(${x}px,${y}px) rotate(${miring}deg) scale(${tekan})`;
+      k.style.opacity = tahap(ms, berangkat, berangkat + 140) - tahap(ms, lepas + 100, lepas + 420);
+      label.style.translate = Math.min(0, L - 22 - lebar - x) + 'px';   // label tidak keluar dari layar
+    });
+  }
+
+  /* Kotak seleksi yang ditarik dari sudut kiri atas. besar: isinya ikut membesar. Tanpa itu, isinya tersibak. */
+  function tarik(nama, isi, waktu, dari, pergi, {besar, saya} = {}) {
+    isi = isi.filter(t => t?.offsetWidth);
+    const k = isi.map(tempatnya), x = Math.min(...k.map(k => k.x)) - 8, y = Math.min(...k.map(k => k.y)) - 6;
+    const w = Math.max(...k.map(k => k.kanan)) + 8 - x, h = Math.max(...k.map(k => k.bawah)) + 6 - y, terlihat = T - 22 - y;
+    if (!isi.length || terlihat < 40) return;   // di bawah layar: biarkan apa adanya
+    const tinggi = besar ? h : Math.min(h, terlihat), kotak = tambah('seleksi' + (saya ? ' saya' : '')), [, pegang, lepas] = waktu;
+    const sudut = u => besar ? [w * campur(.08, 1, halus(u)), h * campur(.08, 1, halus(u))] : [w * halus(u), tinggi * halus(u ** .8)];
+    isi.forEach(t => dipegang.add(t));
+    kursor(nama, waktu, dari, u => { const [a, b] = sudut(u); return [x + a, y + Math.min(b, terlihat - 36)]; }, pergi, saya);
+    langkah.push(ms => {
+      const u = jepit((ms - pegang) / (lepas - pegang), 0, 1), [a, b] = sudut(u);
+      Object.assign(kotak.style, {left: x + 'px', top: y + 'px', width: a + 'px', height: b + 'px', opacity: ms < pegang ? 0 : 1 - tahap(ms, lepas + 80, lepas + 380)});
+      isi.forEach((t, i) => {
+        t.style.opacity = ms < pegang ? 0 : besar ? tahap(u, 0, .25) : 1;
+        if (besar) Object.assign(t.style, {transformOrigin: '0 0', transform: u < 1 ? `scale(${a / w})` : ''});
+        else t.style.clipPath = u < 1 ? `inset(-20px ${k[i].kanan - x - a}px ${k[i].bawah - y - b}px -20px)` : '';
+      });
+    });
+  }
+
+  const judul = satu('.kata', el), hasil = satu('.hasil', el), kanvas = satu('canvas', el), geser = satu('input', el), tujuan = geser?.value;
+  tarik(alat[0], [judul], [0, 260, 900], [-.12, .75], [16, -64], {besar: true});
+  if (kanvas) {
+    const {x, y, w, h} = tempatnya(kanvas), jatuh = [300, 1360];   // [mulai, lama] titik-titiknya jatuh
+    let dulu;
+    langkah.push(ms => {   // titiknya jatuh, lalu garisnya tumbuh saat Candra memegangnya. Digambar hanya kalau berubah.
+      const t = jepit((ms - jatuh[0]) / jatuh[1], 0, 1), g = tahap(ms, 1600, 1900);
+      if (t + g !== dulu) bagan[el.id](t, g);
+      dulu = t + g;
+    });
+    kursor(alat[1], [130, jatuh[0] + .16 * jatuh[1], jatuh[0] + .64 * jatuh[1]], [.3, 1.1],   // seirama dengan titik yang sedang jatuh di gambar()
+      u => [x + w * campur(.03, .94, campur(u, landai(u), .6)), y + h * (.6 - .36 * Math.sin(Math.PI * u))], [60, 90]);
+    tarik(alat[2], [hasil], [230, 600, 1220], [1.1, .7], [50, 110]);
+    tarik(alat[3], [geser, ...semua('.angka,.keterangan', el)], [540, 880, 1520], [-.12, 1], [80, 60]);
+    const g = tempatnya(geser), {min, maks} = HASIL[el.id], k = 26, tanganY = g.y + g.h / 2 + 3;   // k: lebar pegangan penggeser di gaya.css
+    if (tanganY < T - 40) {
+      const asal = jepit(+tujuan + (tujuan > (min + maks) / 2 ? -.34 : .34) * (maks - min), min, maks), [pegang, lepas] = [1740, 2540];
+      const nilai = u => campur(asal, +tujuan, u < .74 ? 1.07 * halus(u / .74) : 1.07 - .07 * landai((u - .74) / .26));   // lewat sedikit, lalu dibetulkan
+      const xNilai = v => g.x + k / 2 + (v - geser.min) / (geser.max - geser.min) * (g.w - k);
+      kursor('Candra', [1220, pegang, lepas], [.75, 1.12], u => [xNilai(nilai(u)), tanganY], [60, 70], true);
+      const riak = tambah('riak');   // riak di pegangannya: garis ini juga bisa kamu geser
+      Object.assign(riak.style, {left: xNilai(tujuan) + 'px', top: g.y + g.h / 2 + 'px'});
+      langkah.push(ms => {
+        const lama = geser.value;
+        geser.value = nilai(jepit((ms - pegang) / (lepas - pegang), 0, 1));
+        if (geser.value !== lama) geser.dispatchEvent(new Event('input'));
+        const r = jepit((ms - lepas) / 520, 0, 1);
+        riak.style.transform = `scale(${1 + 1.9 * (1 - (1 - r) ** 3)})`;
+        riak.style.opacity = r && .6 * (1 - r);
+      });
+    }
+  } else {
+    const [lebar, hp] = semua('.papan img', el);
+    tarik(alat[1], [lebar], [80, 480, 1260], [.4, 1.12], [60, -110], {besar: true});
+    tarik(alat[2], [hp], [320, 740, 1420], [1.1, .95], [50, -120], {besar: true});
+    tarik('Candra', [hasil], [500, 920, 1600], [1.1, .5], [60, 100], {saya: true});
+  }
+
+  let hidup = true;
+  beresi = () => {   // selesai, disela pengunjung, atau halamannya ditinggalkan: semuanya langsung di tempat akhirnya
+    hidup = false;
+    beresi = () => {};
+    for (const t of dipegang) t.style.opacity = t.style.transform = t.style.transformOrigin = t.style.clipPath = '';
+    if (geser) {
+      geser.value = tujuan;
+      geser.dispatchEvent(new Event('input'));
+      bagan[el.id](1, 1);
+    }
+    dipasang.forEach(d => { d.animate({opacity: [d.style.opacity, 0]}, 160).onfinish = () => d.remove(); });
+  };
+  const habis = kanvas ? 3080 : 2140;
+  langkah.forEach(l => l(0));
+  el.classList.remove('siap');
+  gerak(habis / laju, t => { langkah.forEach(l => l(t * habis)); if (t === 1) beresi(); }, () => hidup, t => t);
 }
+for (const e of ['pointerdown', 'keydown', 'wheel', 'touchmove']) addEventListener(e, () => beresi(), {passive: true});
 
 /* Kartu membesar menjadi satu halaman penuh, atau mengecil kembali ke orbitnya */
 function jendela(i, arah) {
@@ -503,7 +591,7 @@ function jendela(i, arah) {
     transform: [`translate(${k.left}px,${k.top}px) scale(${skala})`, 'none'],
     clipPath: [`inset(0 0 ${Math.max(layar.clientHeight - k.height / skala, 0)}px)`, 'inset(0)'],
     opacity: [0, 1, 1, 1, 1],
-  }, {duration: tenang ? 0 : 600, easing: 'cubic-bezier(.6,0,.2,1)', direction: arah, fill: 'both'});
+  }, {duration: tenang ? 0 : 540, easing: 'cubic-bezier(.6,0,.25,1)', direction: arah, fill: 'both'});
 }
 
 function rute() {
@@ -511,6 +599,7 @@ function rute() {
   if (i < 0) return layar.open && tutup();
   const el = karya[i];
   karya.forEach((k, j) => { k.hidden = i !== j; });
+  beresi();
   semua('.seleksi,.penunjuk', layar).forEach(x => x.remove());
   layar.setAttribute('aria-labelledby', 'judul-' + el.id);
   layar.scrollTop = 0;
@@ -521,9 +610,12 @@ function rute() {
     ke(i, 'instant');   // supaya saat ditutup, kartunya sudah berada di depan bulan
     s.pos = i;
     if (tenang) bagan[el.id]?.(1);
-    else bangun(el, berlaku);
+    else bangun(el);
   };
-  if (!tenang) bagan[el.id]?.(0);
+  if (!tenang) {   // halamannya datang kosong, lalu diisi oleh kursor-kursornya
+    el.classList.add('siap');
+    bagan[el.id]?.(0, 0);
+  }
   if (layar.open) {   // karya berikutnya naik dari bawah
     el.animate({transform: ['translateY(100%)', 'none']}, {duration: tenang ? 0 : 480, easing: 'cubic-bezier(.3,0,.1,1)'}).onfinish = mulai;
     satu('h3', el).focus({preventScroll: true});
@@ -536,6 +628,7 @@ function rute() {
 
 function tutup() {
   giliran++;
+  beresi();
   layar.getAnimations().forEach(a => a.cancel());   // ditutup sebelum selesai membuka
   layar.classList.remove('penuh');
   akar.classList.remove('tertutup');

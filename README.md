@@ -13,7 +13,7 @@ Cara ini bisa dipakai untuk proyek apa pun, cukup dengan gambar:
 
 1. Simpan dua gambar di folder `karya/`: layar laptop 1440 x 880 dan layar HP 640 x 1047. Di HP, halaman karyanya hanya menampilkan gambar HP.
 2. Di `index.html`, salin satu `<li>` di daftar Website, tempel di bawahnya, lalu ganti `href="#nama"`, gambar, nama, dan kalimatnya. Ini kartu yang mengorbit bulan.
-3. Salin seluruh `<article class="karya web" id="yolan">`, tempel di bawahnya, lalu ganti `id`-nya menjadi `nama`. Ganti juga judul, teks, tautan, dan gambarnya. Isi `data-alat` dengan tiga alat yang dipakai, karena itu nama ketiga kursor yang membangun halamannya.
+3. Salin seluruh `<article class="karya web" id="yolan">`, tempel di bawahnya, lalu ganti `id`-nya menjadi `nama`. Ganti juga judul, teks, tautan, dan gambarnya. Isi `data-alat` dengan tiga alat yang dipakai, karena itu nama kursor yang membangun judul, gambar laptop, dan gambar HP-nya. Untuk proyek data isinya empat: pembangun judul, grafik, kalimat hasil, dan sumbu.
 
 Urutan `<article>` harus sama dengan urutan `<li>`. Letak kartu di orbit, panjang gulirannya, tombol "Lanjut ke", dan alamat seperti `candraasmarul.github.io/#nama` dibuat otomatis.
 
@@ -55,7 +55,7 @@ Alamat sekarang: https://candraasmarul.github.io/
 
 - `langit.js` menggambar bulan dan potret dari titik (WebGL). `situs.js` mengatur sisanya: pembuka, orbit, halaman karya, dan grafik.
 - `titik-data.js` berisi letak 24.000 titik. Berkas ini dibuat oleh `alat/siapkan_titik.py`.
-- `data.js` berisi titik grafik dan hasil hitungan tiap ambang. Berkas ini dibuat oleh `alat/siapkan_data.py` dari data keempat proyek, jadi jangan diubah dengan tangan. Skrip itu berhenti sendiri kalau angkanya tidak cocok dengan hasil di proyek.
+- `data.js` berisi titik grafik dan hasil hitungan tiap ambang. Berkas ini dibuat oleh `alat/siapkan_data.py` dari data kelima proyek, jadi jangan diubah dengan tangan. Skrip itu berhenti sendiri kalau angkanya tidak cocok dengan hasil di proyek.
 - `foto/depan.webp`, `foto/samping.webp`, `foto/kawah.webp`, dan `foto/kontak.webp` adalah foto Candra yang dipotong dari latarnya. Selain foto pembuka, semuanya dibuat hitam putih. `foto/kabut.webp` adalah kabut di belakangnya pada foto Kawah Ratu. Wajah dan badannya tidak diubah.
 - `foto/bagikan.jpg` adalah gambar yang muncul saat tautan website dikirim lewat WhatsApp atau LinkedIn.
 - `karya/` berisi gambar kartu. Gambar kedua website diambil 22 Desember 2026. Ambil ulang kalau tampilan websitenya berubah.

@@ -7,12 +7,12 @@
 1. **Pembuka.** Satu titik membesar menjadi bulan, lalu bulan itu menjadi empat huruf O di kata PORTOFOLIO. Huruf lainnya beterbangan masuk, dan debu berkumpul menjadi potret Candra di depan bulan besar. Lamanya 3,5 detik, dan langsung selesai kalau pengunjung menggulir atau menekan apa pun.
 2. **Matahari.** Kursor adalah sumber cahayanya, jadi fase semua bulan berubah saat kursor bergerak. Di dekat potret, titiknya menyibak dan foto aslinya terlihat. Di HP, potretnya disentuh.
 3. **Orbit.** Enam karya mengorbit bulan dan berputar mengikuti gulir. Gambarnya terlihat sebelum ditekan. Orbitnya juga bisa diputar dengan ditarik, dengan daftar nama di kiri, atau dengan tombol panah.
-4. **Satu karya.** Kartunya membesar menjadi satu halaman, dan tiga kursor bernama alat yang dipakai di proyek itu membangun isinya. Halaman karya adalah permukaan bulan: latar perak, teks hitam.
+4. **Satu karya.** Kartunya membesar menjadi satu halaman, kosong, lalu kursor bernama alat yang dipakai di proyek itu (merah) membangun isinya. Kursor memegang yang ia kerjakan: judul dan gambar membesar dari sudut yang ditarik, titik grafik jatuh saat dilewati, kalimat dan sumbu tersibak. Terakhir, kursor Candra (hitam) menarik garis batas ke tempatnya, karena batas ditentukan orang, bukan alat. Klik, gulir, atau tombol apa pun langsung menyelesaikannya. Mulai proyek kedua, geraknya 1,25 kali lebih cepat. Halaman karya adalah permukaan bulan: latar perak, teks hitam.
 5. **Tentang.** Candra menatap bulannya. Fasenya mengikuti semester: 7 dari 8, jadi belum purnama.
 6. **Kawah Ratu.** Bulannya berubah menjadi kabut kawah, lalu kembali menjadi titik. Candra berdiri menghadapnya, di samping kalimat tentang tujuannya. Kalimat ini penutup bagian Tentang, jadi fotonya tidak berdiri sendiri.
 7. **Kontak.** Bulannya mendekat sampai permukaannya memenuhi layar. Candra yang tadi menatapnya sekarang berdiri di atasnya.
 
-Titik merah selalu berarti hal yang harus ditemukan model: hoaks, pelanggan yang berhenti, pinjaman yang gagal bayar, kiriman yang telat. Grafik di tiap proyek mula-mula tercampur, lalu setiap titik jatuh ke tempatnya di sumbu. Garisnya bisa digeser untuk melihat akibatnya.
+Titik merah selalu berarti hal yang harus ditemukan model: hoaks, pelanggan yang berhenti, pinjaman yang gagal bayar, harga yang naik, kiriman yang telat. Grafik di tiap proyek mula-mula tercampur, lalu setiap titik jatuh ke tempatnya di sumbu. Garisnya bisa digeser untuk melihat akibatnya.
 
 ## Kalau perangkatnya terbatas
 
@@ -40,7 +40,7 @@ Semuanya ditulis ulang dengan CSS dan JS biasa supaya halaman ini tidak butuh Re
 | --- | --- | --- | --- |
 | [Lightwell Case Orbit](https://21st.dev/@kedhareswer/components/lightwell-case-orbit) | Kedhareswer Naidu | MIT | Kartu karya yang mengorbit |
 | [Index List Image Gallery](https://21st.dev/@kedhareswer/components/index-list-carousel) | Kedhareswer Naidu | MIT | Daftar nama yang memutar orbit |
-| [Multiplayer Cursors](https://21st.dev/@21st/components/multi-cursor) | 21st | MIT | Tiga kursor bernama di halaman karya |
+| [Multiplayer Cursors](https://21st.dev/@21st/components/multi-cursor) | 21st | MIT | Kursor bernama di halaman karya |
 | [3D Flashlight Portfolio](https://21st.dev/@pedro21062014/components/3d-flashlight-portfolio) | Pedro | MIT | Kursor sebagai sumber cahaya |
 | [Vapor Halftone Portrait](https://21st.dev/@serafimcloud/components/vapor-halftone-portrait) | Serafim | MIT | Potret dari titik |
 | [Copy email](https://21st.dev/@xevrion/components/xevrion-copy-email) | xevrion | MIT | Tombol "Salin" yang membalik huruf alamat |

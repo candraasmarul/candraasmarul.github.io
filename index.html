@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Candra Asmarul Fitra","url":"https://candraasmarul.github.io/","image":"https://candraasmarul.github.io/foto/bagikan.jpg","description":"Mahasiswa Teknik Informatika yang mendalami data science","sameAs":["https://www.linkedin.com/in/candra-asmarul-fitra-44509740b/","https://github.com/candraasmarul","https://www.instagram.com/candra.af/"]}</script>
 <script>if (!location.hash && !scrollY && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.classList.add('mulai')</script>
 <link rel="preload" href="huruf/gantari.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="gaya.css?v=6">
+<link rel="stylesheet" href="gaya.css?v=8">
 </head>
 <body>
 <a class="lompat" href="#portofolio">Langsung ke portofolio</a>
@@ -72,6 +72,11 @@
           <b>Deteksi hoaks</b>
           <span class="takarir"><span class="ket">IndoBERT menebak benar 953 dari 1.000 teks politik yang belum pernah dilihatnya.</span><span class="tombol">Buka proyek ini</span></span>
         </a></li>
+        <li><a href="#harga">
+          <span class="gambar"><img src="karya/harga.webp" width="960" height="600" alt=""></span>
+          <b>Harga pangan</b>
+          <span class="takarir"><span class="ket">Bawang merah yang jauh di bawah harga biasanya lebih sering naik: 45%, sedangkan rata-rata semua kota 27%.</span><span class="tombol">Buka proyek ini</span></span>
+        </a></li>
         <li><a href="#churn">
           <span class="gambar"><img src="karya/churn.webp" width="960" height="600" alt=""></span>
           <b>Pelanggan berhenti</b>
@@ -106,7 +111,7 @@
 </section>
 
 <div class="kumpulan">
-  <article class="karya" id="hoaks" data-alat="pandas,IndoBERT,scikit-learn">
+  <article class="karya" id="hoaks" data-alat="pandas,IndoBERT,scikit-learn,matplotlib">
     <header>
       <p class="kata" aria-hidden="true">Hoaks?</p>
       <p class="hasil">Di garis ini, model menebak benar <b data-a="benar">953</b> dari 1.000 teks. <b data-a="lolos">25</b> hoaks lolos dan <b data-a="tuduh">22</b> berita dituduh hoaks.</p>
@@ -130,7 +135,32 @@
     </div>
   </article>
 
-  <article class="karya" id="churn" data-alat="SQL,XGBoost,SHAP">
+  <article class="karya" id="harga" data-alat="pandas,scikit-learn,JavaScript,matplotlib">
+    <header>
+      <p class="kata" aria-hidden="true">Naik?</p>
+      <p class="hasil">Tiap bulan, tandai <b data-a="kota">20</b> kota yang bawang merahnya paling jauh di bawah harga biasa. <b data-a="benar">191</b> dari <b data-a="tanda">420</b> tanda benar naik lebih dari 10% sebulan kemudian, yaitu <b data-a="tepat">45%</b>. Rata-rata semua kota hanya 27%.</p>
+    </header>
+    <div class="bagan">
+      <canvas role="img" aria-label="Grafik titik. Tiap titik satu kota di satu bulan. Titik merah, yaitu harga yang naik lebih dari 10%, makin banyak ke arah kanan, tempat kota yang harganya paling jauh di bawah biasa."></canvas>
+      <input type="range" min="-111" max="0" step="1" value="-20" aria-label="Banyaknya kota yang ditandai tiap bulan">
+      <p class="angka"><span style="--x:9.91%">100 kota</span><span style="--x:54.95%">50</span><span style="--x:90.99%">10</span></p>
+      <p class="keterangan"><span class="hitam">Tidak sampai 10%</span> <span class="merah">Naik lebih dari 10%</span> Satu titik adalah satu kota di satu bulan, 2.231 titik selama 21 bulan. Makin ke kanan, makin jauh harganya di bawah biasa. Geser garisnya untuk melihat hasilnya berubah.</p>
+    </div>
+    <div class="isi">
+      <div>
+        <h3>Cek harga pangan di 111 kota</h3>
+        <p>Aplikasi untuk mengecek apakah harga bahan pangan di pasar itu murah, wajar, atau mahal. Pembandingnya harga biasa di kota yang sama, yaitu nilai tengah 12 bulan terakhir.</p>
+        <p class="tautan"><a class="tombol" href="https://candraasmarul.github.io/cek-harga-pangan/">Buka aplikasi<span class="samar"> cek harga pangan</span></a><a href="https://github.com/candraasmarul/cek-harga-pangan">Lihat kode<span class="samar"> cek harga pangan di GitHub</span></a></p>
+      </div>
+      <div class="rinci">
+        <h4>Data</h4><p>58.947 harga bulanan dari World Food Programme (CC BY-IGO), asalnya BPS dan PIHPS Bank Indonesia. Isinya 7 bahan pangan, Januari 2020 sampai November 2026.</p>
+        <h4>Yang saya temukan</h4><p>Untuk bawang merah, bawang putih, dan telur, model dengan sepuluh petunjuk tidak lebih tepat daripada aturan satu angka ini. Hanya untuk daging ayam regresi logistik lebih baik: 34%, sedangkan aturan satu angka 28%.</p>
+        <h4>Batasannya</h4><p>Lebih dari separuh tandanya tetap meleset. Bulan ketika harga di sebagian besar kota naik serentak juga hampir tidak bisa ditebak dari harga sebelumnya.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="karya" id="churn" data-alat="SQL,XGBoost,SHAP,matplotlib">
     <header>
       <p class="kata" aria-hidden="true">Pergi?</p>
       <p class="hasil">Hubungi pelanggan dengan risiko <b data-a="batas">30%</b> ke atas: <b data-a="hubungi">543</b> orang dihubungi, <b data-a="kena">288</b> dari 374 yang akan berhenti ikut terjaring, dan manfaat bersihnya <b data-a="uang">$34.536</b>.</p>
@@ -155,7 +185,7 @@
     </div>
   </article>
 
-  <article class="karya" id="kredit" data-alat="pandas,WOE,scikit-learn">
+  <article class="karya" id="kredit" data-alat="pandas,WOE,scikit-learn,matplotlib">
     <header>
       <p class="kata" aria-hidden="true">Macet?</p>
       <p class="hasil">Setujui skor <b data-a="batas">526</b> ke atas: <b data-a="tolak">13%</b> pengajuan ditolak, gagal bayar berubah dari 14,6% menjadi <b data-a="macet">12,6%</b>, dan laba berubah dari $9,2 juta menjadi <b data-a="uang">$11,0 juta</b>.</p>
@@ -180,7 +210,7 @@
     </div>
   </article>
 
-  <article class="karya" id="penjualan" data-alat="SQL,pandas,JavaScript">
+  <article class="karya" id="penjualan" data-alat="SQL,pandas,JavaScript,matplotlib">
     <header>
       <p class="kata" aria-hidden="true">Telat?</p>
       <p class="hasil">Di pekan <b data-a="pekan">20 November 2017</b> ada <b data-a="pesanan">2.915</b> pesanan, dan <b data-a="telat">17%</b> di antaranya terlambat sampai.</p>
@@ -216,7 +246,7 @@
     </a>
     <div class="isi">
       <div>
-        <p>Website untuk make up artist di Ciputat, Tangerang Selatan. Pengunjung bisa memilih satu dari lima look, membandingkan tiga paket, dan menyaring foto portofolio menurut look-nya.</p>
+        <p>Saya membuat website ini dari awal untuk make up artist di Ciputat, Tangerang Selatan. Pengunjung bisa memilih satu dari lima look, membandingkan tiga paket, dan menyaring foto portofolio menurut look-nya.</p>
         <p class="tautan"><a class="tombol" href="https://deawizuli-website.pages.dev/">Buka website<span class="samar"> Dea Wizuli Make Up Artist</span></a></p>
       </div>
     </div>
@@ -233,7 +263,7 @@
     </a>
     <div class="isi">
       <div>
-        <p>Website satu halaman untuk makeup dan hairdo artist di Jabodetabek. Isinya layanan, portofolio, cara pesan, harga, testimoni, dan tanya jawab.</p>
+        <p>Saya membuat website satu halaman ini dari awal untuk makeup dan hairdo artist di Jabodetabek. Isinya layanan, portofolio, cara pesan, harga, testimoni, dan tanya jawab.</p>
         <p class="tautan"><a class="tombol" href="https://yolan-makeup-hairdo.pages.dev/">Buka website<span class="samar"> Yolan Make up &amp; Hairdo</span></a></p>
       </div>
     </div>
@@ -296,8 +326,8 @@
 </footer>
 
 <script src="titik-data.js?v=3" defer></script>
-<script src="data.js?v=3" defer></script>
+<script src="data.js?v=4" defer></script>
 <script src="langit.js?v=3" defer></script>
-<script src="situs.js?v=5" defer></script>
+<script src="situs.js?v=7" defer></script>
 </body>
 </html>
